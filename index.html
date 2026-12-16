@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+    <title>Spotify Clone</title>
+</head>
+
+<body>
+    <div id="app" class="grid h-screen grid-cols-[320px_1fr] grid-rows-[64px_1fr_80px] gap-2 p-2">
+        <header id="header" class="col-span-2"></header>
+        <aside id="sidebar" class="overflow-y-auto rounded-card bg-surface"></aside>
+        <main id="main-view" class="overflow-y-auto rounded-card bg-surface p-6"></main>
+        <footer id="player" class="col-span-2"></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

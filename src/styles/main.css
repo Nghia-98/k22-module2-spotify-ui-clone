@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000000;
+  --color-surface: #121212;
+  --color-surface-hover: #1a1a1a;
+  --color-elevated: #242424;
+  --color-sub: #b3b3b3;
+  --color-brand: #1db954;
+  --color-brand-hover: #1ed760;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --radius-card: 8px;
+}
+
+body {
+  background: var(--color-bg);
+  color: #fff;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+/* scrollbar mảnh kiểu Spotify */
+* { scrollbar-width: thin; scrollbar-color: #535353 transparent; }
