@@ -1,14 +1,41 @@
 @import "tailwindcss";
+@import "./components.css";
 
-@theme {
-  --color-bg: #000000;
-  --color-surface: #121212;
-  --color-surface-hover: #1a1a1a;
-  --color-elevated: #242424;
-  --color-sub: #b3b3b3;
-  --color-brand: #1db954;
-  --color-brand-hover: #1ed760;
-  --font-sans: "Inter", system-ui, sans-serif;
+/*
+  Design tokens - tham khảo "The Unofficial Spotify Design System" (Figma).
+  Figma định nghĩa các màu xám là "trắng với độ trong suốt" đặt trên nền Black.
+  Ở đây đã tính sẵn ra mã hex đặc (không trong suốt) để dùng cho panel/modal.
+*/
+@theme static {
+  /* Nền */
+  --color-bg: #000000; /* nền ngoài cùng, khe giữa các khối */
+  --color-surface: #181414; /* Figma: Black - nền sidebar, main */
+  --color-surface-hover: #211d1d; /* Figma: Grey 1 (trắng 4%) trên Black */
+  --color-elevated: #2b2727; /* Figma: Grey 2 (trắng 8%) trên Black - modal, menu */
+  --color-elevated-hover: #343030; /* trắng 12% */
+
+  /* Chữ */
+  --color-sub: #b3b3b3; /* chữ phụ (tên ca sĩ, mô tả) */
+  --color-text-dark: #000000; /* chữ tối đặt trên nền sáng/xanh (nút, avatar, toast) */
+
+  /* Viền input */
+  --color-border: #727272;
+
+  /* Lỗi */
+  --color-error: #f15e6c; /* chữ + viền báo lỗi */
+  --color-error-bg: #e91429; /* nền hộp lỗi, toast lỗi */
+
+  /* Thương hiệu */
+  --color-brand: #57b660; /* Figma: Green */
+  --color-brand-hover: #70c178; /* Green sáng hơn ~15% (ước lượng cho trạng thái hover) */
+
+  /* Màu trang trí (dùng cho avatar, banner...) */
+  --color-blue-moon: #649aed;
+  --color-red-wine: #eb5640;
+  --color-mellow-yellow: #f6c874;
+  --color-pink-moon: #e578a1;
+
+  --font-sans: "Figtree", system-ui, sans-serif;
   --radius-card: 8px;
 }
 
