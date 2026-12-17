@@ -46,5 +46,23 @@ body {
   overflow: hidden;
 }
 
+/*
+  Con trỏ tay cho mọi thứ bấm được, khai báo 1 lần ở đây.
+  (Tailwind v4 đặt <button> về cursor mặc định nên phải tự bật lại.)
+  Thêm nút mới không cần nhớ viết cursor nữa.
+*/
+button,
+[role="button"],
+[data-action],
+select,
+input[type="range"],
+input[type="checkbox"],
+input[type="file"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
 /* scrollbar mảnh kiểu Spotify */
 * { scrollbar-width: thin; scrollbar-color: #535353 transparent; }

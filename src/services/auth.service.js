@@ -1,8 +1,10 @@
 import { request } from "./http";
+import { saveSession } from "./session";
 
-export const saveSession = (data) => {
-  localStorage.setItem("access_token", data.access_token);
-  localStorage.setItem("refresh_token", data.refresh_token);
+// Lấy thông tin người dùng đang đăng nhập (cần access_token)
+export const fetchCurrentUser = async () => {
+  const data = await request("/users/me", { auth: true });
+  return data.user;
 };
 
 // Đăng ký xong lưu token luôn = tự động đăng nhập
@@ -16,6 +18,21 @@ export const register = async ({ username, email, password, display_name, bio, c
     method: "POST",
     body: body,
   });
+
+  saveSession(data);
+  return data.user;
+};
+
+export const login = async ({ email, password }) => {
+  const data = await request("/auth/login", {
+    method: "POST",
+    body: { email, password },
+  });
+
+  // Kiểm tra trước khi lưu token, để không lưu token của một lần đăng nhập bị coi là lỗi
+  if (!data.user) {
+    throw new Error("Login failed. Please try again.");
+  }
 
   saveSession(data);
   return data.user;

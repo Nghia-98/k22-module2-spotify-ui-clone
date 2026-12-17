@@ -8,7 +8,6 @@
   padding: 0 20px;
   border-radius: 9999px;
   font-weight: 700;
-  cursor: pointer;
   transition: transform 0.1s, background 0.2s, color 0.2s;
 }
 .btn:hover {
@@ -22,7 +21,6 @@
 }
 .btn:disabled {
   opacity: 0.6;
-  cursor: not-allowed;
   transform: none;
 }
 
@@ -71,6 +69,47 @@
   .user-name {
     max-width: none;
   }
+}
+
+/* Menu người dùng ở header (avatar + tên, bấm để mở nút Log out) */
+.user-menu {
+  position: relative;
+}
+
+.user-menu__trigger {
+  padding: 4px 12px 4px 4px;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: inherit;
+}
+
+.user-menu__trigger:hover {
+  background: var(--color-elevated);
+}
+
+.user-menu__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  min-width: 160px;
+  padding: 4px;
+  border-radius: var(--radius-card);
+  background: var(--color-elevated);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 50%);
+}
+
+.user-menu__item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 4px;
+  text-align: left;
+  color: inherit;
+}
+
+.user-menu__item:hover {
+  background: var(--color-elevated-hover);
 }
 
 .avatar {
@@ -133,7 +172,6 @@
   height: 32px;
   border-radius: 9999px;
   color: var(--color-sub);
-  cursor: pointer;
 }
 .modal__close:hover {
   color: #fff;
@@ -159,10 +197,25 @@
   background: var(--color-surface);
   color: #fff;
   outline: none;
+  transition: border-color 0.15s;
 }
-.field__input:hover,
+.field__input::placeholder {
+  color: var(--color-sub);
+  opacity: 0.7;
+}
+.field__input:hover {
+  border-color: #fff;
+}
+/* Focus: viền trắng dày hơn (viền 1px + vòng 1px) giống ô nhập của Spotify */
 .field__input:focus {
   border-color: #fff;
+  box-shadow: 0 0 0 1px #fff;
+}
+/* Chrome autofill mặc định đổ nền sáng lên ô: ép về nền tối của design system */
+.field__input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  transition: background-color 9999s; /* chặn đổi màu nền của autofill */
 }
 .field__input--textarea {
   height: 88px;
@@ -189,7 +242,6 @@
   width: 44px;
   height: 48px;
   color: var(--color-sub);
-  cursor: pointer;
 }
 .field__toggle:hover {
   color: #fff;
@@ -198,8 +250,13 @@
   width: 20px; /* file SVG của Lucide mặc định 24px, thu nhỏ cho vừa ô nhập */
   height: 20px;
 }
-.field--error .field__input {
+.field--error .field__input,
+.field--error .field__input:focus {
   border-color: var(--color-error);
+  box-shadow: none;
+}
+.field--error .field__input:focus {
+  box-shadow: 0 0 0 1px var(--color-error);
 }
 .field__error {
   font-size: 13px;
