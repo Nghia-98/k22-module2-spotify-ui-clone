@@ -2,6 +2,7 @@ import { escapeHtml } from "../utils/dom";
 import { openRegisterModal } from "./auth/register.modal";
 import { openLoginModal } from "./auth/login.modal";
 import { showToast } from "./toast";
+import { navigate } from "../router";
 import { fetchCurrentUser } from "../services/auth.service";
 import { getAccessToken, clearSession } from "../services/session";
 import logoUrl from "../assets/logo.png"; // import ảnh: Vite trả về đường dẫn tới file
@@ -67,7 +68,7 @@ export const mountHeader = (root) => {
     currentUser = null;
     menuOpen = false;
     render();
-    history.pushState(null, "", "/"); // quay về trang chủ
+    navigate("/"); // quay về trang chủ
     showToast("You have been logged out");
   };
 

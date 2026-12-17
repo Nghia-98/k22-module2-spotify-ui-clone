@@ -2,17 +2,17 @@
 @import "./components.css";
 
 /*
-  Design tokens - tham khảo "The Unofficial Spotify Design System" (Figma).
-  Figma định nghĩa các màu xám là "trắng với độ trong suốt" đặt trên nền Black.
-  Ở đây đã tính sẵn ra mã hex đặc (không trong suốt) để dùng cho panel/modal.
+  Design tokens. Màu thương hiệu (xanh, màu trang trí) lấy từ "The Unofficial Spotify
+  Design System" (Figma). Màu nền thì dùng theo Spotify thật (#121212 thay cho
+  Black #181414 của Figma) vì người dùng muốn giao diện giống Spotify.
 */
 @theme static {
-  /* Nền */
+  /* Nền - lấy theo Spotify thật (đo bằng công cụ lấy màu: #121212) */
   --color-bg: #000000; /* nền ngoài cùng, khe giữa các khối */
-  --color-surface: #181414; /* Figma: Black - nền sidebar, main */
-  --color-surface-hover: #211d1d; /* Figma: Grey 1 (trắng 4%) trên Black */
-  --color-elevated: #2b2727; /* Figma: Grey 2 (trắng 8%) trên Black - modal, menu */
-  --color-elevated-hover: #343030; /* trắng 12% */
+  --color-surface: #121212; /* nền sidebar, main, ô nhập */
+  --color-surface-hover: #1a1a1a; /* hover card, hàng bài hát */
+  --color-elevated: #282828; /* modal, menu, ô ảnh trống */
+  --color-elevated-hover: #333333; /* hover trong menu/modal */
 
   /* Chữ */
   --color-sub: #b3b3b3; /* chữ phụ (tên ca sĩ, mô tả) */

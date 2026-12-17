@@ -51,8 +51,76 @@
 }
 
 .page-title {
+  margin-bottom: 8px;
   font-size: 24px;
   font-weight: 700;
+}
+
+/* ===== Mục trên trang (tiêu đề + danh sách thẻ) ===== */
+.section {
+  margin-bottom: 32px;
+}
+.section__header {
+  margin-bottom: 8px;
+}
+.section__title {
+  font-size: 24px;
+  font-weight: 700;
+}
+/* Nút "Show all" / "Show less" bên phải tiêu đề */
+.section__toggle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-sub);
+}
+.section__toggle:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.section__message {
+  margin-bottom: 16px;
+  color: var(--color-sub);
+}
+
+/* ===== Card (bài hát / nghệ sĩ / album / playlist) ===== */
+.card {
+  display: block;
+  min-width: 0; /* để tên dài bị cắt "..." thay vì làm lưới giãn ra */
+  padding: 12px;
+  border-radius: var(--radius-card);
+  background: transparent;
+  transition: background 0.2s;
+}
+.card:hover {
+  background: var(--color-surface-hover);
+}
+.card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.card__image--round {
+  border-radius: 9999px;
+}
+.card__image--empty {
+  background: var(--color-elevated);
+}
+.card__title,
+.card__subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card__title {
+  font-weight: 700;
+}
+.card__subtitle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--color-sub);
 }
 
 /* Tên người dùng ở header: mobile cắt bớt, từ md trở lên hiện đủ */
