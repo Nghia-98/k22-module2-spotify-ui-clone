@@ -5,7 +5,7 @@ import iconClock from "../assets/icons/clock.svg?raw";
 // Bảng danh sách bài hát, dùng cho các trang chi tiết.
 // rows là mảng, mỗi phần tử: { id, title, image, artistId, artistName, albumId, albumTitle, duration }
 
-const renderRow = (row, index) => {
+const renderRow = (row, index, showAlbum) => {
   const image = row.image
     ? `<img class="track-row__image" src="${escapeHtml(row.image)}" alt="" loading="lazy" />`
     : `<div class="track-row__image"></div>`;
@@ -20,18 +20,23 @@ const renderRow = (row, index) => {
           <a class="track-row__artist" href="/artist/${escapeHtml(row.artistId)}">${escapeHtml(row.artistName)}</a>
         </div>
       </div>
-      <a class="track-row__album hidden min-w-0 flex-1 md:block" href="/album/${escapeHtml(row.albumId)}">${escapeHtml(row.albumTitle)}</a>
+      ${
+        showAlbum
+          ? `<a class="track-row__album hidden min-w-0 flex-1 md:block" href="/album/${escapeHtml(row.albumId)}">${escapeHtml(row.albumTitle)}</a>`
+          : ""
+      }
       <span class="track-row__time w-12 shrink-0 text-right">${formatTime(row.duration)}</span>
     </div>`;
 };
 
-export const renderTrackList = (rows) => {
+// showAlbum = false thì ẩn cột Album (trang Album không cần vì cả danh sách cùng 1 album)
+export const renderTrackList = (rows, showAlbum = true) => {
   return `
     <div class="track-list__head flex items-center gap-3">
       <span class="w-6 shrink-0 text-center">#</span>
       <span class="min-w-0 flex-1">Title</span>
-      <span class="hidden min-w-0 flex-1 md:block">Album</span>
+      ${showAlbum ? `<span class="hidden min-w-0 flex-1 md:block">Album</span>` : ""}
       <span class="track-list__clock flex w-12 shrink-0 justify-end">${iconClock}</span>
     </div>
-    ${rows.map((row, index) => renderRow(row, index)).join("")}`;
+    ${rows.map((row, index) => renderRow(row, index, showAlbum)).join("")}`;
 };

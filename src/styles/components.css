@@ -217,6 +217,9 @@
     height: 232px;
   }
 }
+.detail__cover--round {
+  border-radius: 9999px;
+}
 .detail__type {
   font-size: 14px;
   font-weight: 700;
@@ -241,6 +244,9 @@
 }
 .detail__meta {
   font-size: 14px;
+}
+.detail__meta a:hover {
+  text-decoration: underline;
 }
 .detail__actions {
   margin: 24px 0;
