@@ -5,6 +5,7 @@ import { renderDetailHeader, renderDetailActions } from '../components/detail-he
 import { showToast } from '../components/toast';
 import { navigate } from '../router';
 import { refreshSidebar } from '../components/sidebar';
+import { bindPlayButtons } from '../components/player';
 import { openEditPlaylistModal } from '../components/edit-playlist.modal';
 import * as session from '../services/session';
 import * as playlistService from '../services/playlist.service';
@@ -21,6 +22,7 @@ const toTrackRow = (track) => {
     albumId: track.album_id,
     albumTitle: track.album_title,
     duration: track.track_duration,
+    audioUrl: track.track_audio_url,
   };
 };
 
@@ -35,6 +37,7 @@ const toLikedTrackRow = (track) => {
     albumId: track.album_id,
     albumTitle: track.album_title,
     duration: track.duration,
+    audioUrl: track.audio_url,
   };
 };
 
@@ -135,6 +138,8 @@ const bind = (params) => {
     view.innerHTML = renderPlaylist(playlist, rows);
     refreshSidebar(); // tên hoặc ảnh thay đổi nên danh sách bên Sidebar cũng phải đổi
   };
+
+  bindPlayButtons(view, () => rows); // nút Play và nút phát ở mỗi bài
 
   // Chỉ gắn 1 listener cho cả khung (event delegation),
   // nên vẽ lại innerHTML không làm mất sự kiện.

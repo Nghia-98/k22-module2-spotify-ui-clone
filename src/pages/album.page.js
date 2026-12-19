@@ -3,6 +3,7 @@ import { formatTotalTime } from '../utils/format';
 import { renderTrackList } from '../components/track-list';
 import { renderDetailHeader, renderDetailActions } from '../components/detail-header';
 import { showToast } from '../components/toast';
+import { bindPlayButtons } from '../components/player';
 import { refreshSidebar } from '../components/sidebar';
 import * as session from '../services/session';
 import * as albumService from '../services/album.service';
@@ -19,6 +20,7 @@ const toTrackRow = (track, album) => {
     albumId: album.id,
     albumTitle: album.title,
     duration: track.duration,
+    audioUrl: track.audio_url,
   };
 };
 
@@ -69,6 +71,9 @@ const bind = (params) => {
 
   let album = null;
   let tracks = [];
+
+  // Nút Play và nút phát ở mỗi bài
+  bindPlayButtons(view, () => tracks.map((track) => toTrackRow(track, album)));
 
   // Chỉ gắn 1 listener cho cả khung (event delegation),
   // nên vẽ lại innerHTML không làm mất sự kiện.

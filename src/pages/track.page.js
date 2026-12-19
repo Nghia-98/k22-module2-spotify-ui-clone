@@ -2,6 +2,7 @@ import { escapeHtml } from '../utils/dom';
 import { formatTime } from '../utils/format';
 import { renderDetailHeader, renderDetailActions } from '../components/detail-header';
 import { showToast } from '../components/toast';
+import { bindPlayButtons } from '../components/player';
 import * as session from '../services/session';
 import * as trackService from '../services/track.service';
 import * as playlistService from '../services/playlist.service';
@@ -87,6 +88,22 @@ const bind = (params) => {
   const draw = () => {
     view.innerHTML = renderTrack(state);
   };
+
+  // Nút Play phát đúng bài này (danh sách chỉ có 1 bài)
+  bindPlayButtons(view, () => {
+    const track = state.track;
+    return [
+      {
+        id: track.id,
+        title: track.title,
+        image: track.image_url,
+        artistId: track.artist_id,
+        artistName: track.artist_name,
+        duration: track.duration,
+        audioUrl: track.audio_url,
+      },
+    ];
+  });
 
   const closeMenu = () => {
     state.menuOpen = false;

@@ -3,6 +3,7 @@ import { renderTrackList } from '../components/track-list';
 import { renderCardGrid } from '../components/card';
 import { renderDetailHeader, renderDetailActions } from '../components/detail-header';
 import { showToast } from '../components/toast';
+import { bindPlayButtons } from '../components/player';
 import { refreshSidebar } from '../components/sidebar';
 import * as session from '../services/session';
 import * as artistService from '../services/artist.service';
@@ -19,6 +20,7 @@ const toTrackRow = (track, artist) => {
     albumId: track.album_id,
     albumTitle: track.album_title,
     duration: track.duration,
+    audioUrl: track.audio_url,
   };
 };
 
@@ -94,6 +96,9 @@ const bind = (params) => {
   let artist = null;
   let albums = [];
   let tracks = [];
+
+  // Nút Play và nút phát ở mỗi bài Popular
+  bindPlayButtons(view, () => tracks.map((track) => toTrackRow(track, artist)));
 
   // Chỉ gắn 1 listener cho cả khung (event delegation),
   // nên vẽ lại innerHTML không làm mất sự kiện.

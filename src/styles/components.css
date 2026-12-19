@@ -578,11 +578,26 @@
 .track-row:hover {
   background: var(--color-surface-hover);
 }
-.track-row__number,
+.track-row__play,
 .track-row__album,
 .track-row__time {
   font-size: 14px;
   color: var(--color-sub);
+}
+.track-row__play {
+  height: 24px;
+}
+.track-row__play svg {
+  display: none;
+  width: 24px;
+  height: 24px;
+  color: #fff;
+}
+.track-row:hover .track-row__index {
+  display: none;
+}
+.track-row:hover .track-row__play svg {
+  display: block;
 }
 .track-row__image {
   flex-shrink: 0;
@@ -591,6 +606,43 @@
   border-radius: 4px;
   background: var(--color-elevated);
   object-fit: cover;
+}
+/* Bài đang phát: chữ xanh; đang chạy thì số đổi thành sóng nhạc, tạm dừng thì giữ số màu xanh */
+.track-row--playing .track-row__title,
+.track-row--playing .track-row__play {
+  color: var(--color-brand);
+}
+.track-row__eq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.track-row__eq i {
+  width: 3px;
+  height: 100%;
+  background: var(--color-brand);
+  animation: equalizer 0.9s ease-in-out infinite alternate;
+}
+.track-row__eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.track-row__eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+.track-row--playing:not(.track-row--paused) .track-row__index {
+  display: none;
+}
+.track-row--playing:not(.track-row--paused) .track-row__eq {
+  display: flex;
+}
+/* Rê chuột vào thì luôn hiện nút play (đặt sau các rule trên để thắng) */
+.track-row:hover .track-row__index,
+.track-row:hover .track-row__eq {
+  display: none;
+}
+.track-row--playing .track-row__play svg {
+  color: var(--color-brand);
 }
 .track-row__title,
 .track-row__artist,
@@ -932,6 +984,14 @@
   color: #fff;
 }
 
+@keyframes equalizer {
+  from {
+    height: 25%;
+  }
+  to {
+    height: 100%;
+  }
+}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -954,4 +1014,157 @@
 /* Ảnh tải lỗi (link hỏng): ẩn icon ảnh hỏng, chỉ còn nền xám của ô ảnh */
 img.is-broken {
   opacity: 0;
+}
+
+/* ===== Player (thanh phát nhạc ở dưới cùng) ===== */
+.player__cover {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  background: var(--color-elevated);
+  object-fit: cover;
+}
+.player__title,
+.player__artist {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.player__title {
+  font-size: 14px;
+  color: #fff;
+}
+.player__artist {
+  font-size: 12px;
+  color: var(--color-sub);
+}
+.player__title:hover,
+.player__artist:hover {
+  text-decoration: underline;
+}
+.player__artist:hover {
+  color: #fff;
+}
+
+/* Nút điều khiển: xám, hover trắng; đang bật (shuffle/repeat) thì xanh + chấm nhỏ bên dưới */
+.player__btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  color: var(--color-sub);
+  transition: color 0.2s;
+}
+.player__btn svg {
+  width: 20px;
+  height: 20px;
+}
+.player__btn:hover:not(:disabled) {
+  color: #fff;
+}
+.player__btn:disabled {
+  opacity: 0.4;
+}
+.player__btn--active,
+.player__btn--active:hover:not(:disabled) {
+  color: var(--color-brand);
+}
+.player__btn--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+.player__play {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--color-text-dark);
+  transition: transform 0.1s;
+}
+.player__play:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+.player__play:disabled {
+  opacity: 0.4;
+}
+.player__time {
+  min-width: 40px;
+  font-size: 11px;
+  color: #a7a7a7;
+}
+.player__time--current {
+  text-align: right;
+}
+/* Viết kèm .slider để thắng rule width: 100% của .slider (nằm phía sau trong file) */
+.slider.player__volume-slider {
+  width: 93px;
+}
+
+/*
+  Thanh trượt (tiến độ bài hát, âm lượng). JS gán biến --value (vd "40%") để tô phần đã chạy.
+  Mỗi trình duyệt dùng selector riêng cho thanh và nút tròn nên phải viết tách từng rule.
+*/
+.slider {
+  --value: 0%;
+  width: 100%;
+  height: 12px;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.slider:disabled {
+  opacity: 0.4;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #fff var(--value), #4d4d4d var(--value));
+}
+.slider:hover:not(:disabled)::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--color-brand) var(--value), #4d4d4d var(--value));
+}
+.slider::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.slider:hover::-webkit-slider-thumb {
+  opacity: 1;
+}
+.slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #4d4d4d;
+}
+.slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: #fff;
+}
+.slider:hover:not(:disabled)::-moz-range-progress {
+  background: var(--color-brand);
+}
+.slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0;
+}
+.slider:hover::-moz-range-thumb {
+  opacity: 1;
 }
