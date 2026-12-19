@@ -1,6 +1,8 @@
 import { request } from './http';
+import * as uploadService from './upload.service';
 
 const ENDPOINTS = {
+  create: '/playlists',
   detail: (id) => `/playlists/${id}`,
   tracks: (id) => `/playlists/${id}/tracks`,
   follow: (id) => `/playlists/${id}/follow`,
@@ -24,7 +26,14 @@ export const getPlaylistTracks = async (id) => {
 
 // Các hàm dưới đây cần đăng nhập (đều gửi kèm token)
 
-// Cập nhật playlist. data = { name, description, is_public }
+// Tạo playlist mới. API tự thêm số thứ tự khi trùng tên ("My Playlist #2", "My Playlist #3"...).
+// Trả về playlist vừa tạo.
+export const createPlaylist = async (name) => {
+  const result = await request(ENDPOINTS.create, { method: 'POST', body: { name }, auth: true });
+  return result.playlist;
+};
+
+// Cập nhật playlist. data = { name, description, is_public, image_url (không bắt buộc) }
 // Trả về playlist sau khi cập nhật (is_public trả về 1 hoặc 0)
 export const updatePlaylist = async (id, data) => {
   const result = await request(ENDPOINTS.detail(id), { method: 'PUT', body: data, auth: true });
@@ -58,4 +67,21 @@ export const addTrackToPlaylist = async (playlistId, trackId) => {
     body: { track_id: trackId },
     auth: true,
   });
+};
+
+// Lưu thay đổi của playlist: tên, mô tả và (nếu có) ảnh mới.
+//   changes = { name, description, file }, file là ảnh mới chọn (hoặc null nếu không đổi ảnh)
+// Có ảnh mới thì phải upload trước, lấy địa chỉ ảnh rồi mới gọi Update Playlist.
+// Không gửi image_url thì ảnh cũ được giữ nguyên.
+export const savePlaylist = async (playlist, changes) => {
+  const body = {
+    name: changes.name,
+    description: changes.description,
+    is_public: Boolean(playlist.is_public), // giữ nguyên trạng thái public / private
+  };
+
+  if (changes.file) {
+    body.image_url = await uploadService.uploadPlaylistCover(playlist.id, changes.file);
+  }
+  return await updatePlaylist(playlist.id, body);
 };

@@ -10,7 +10,11 @@ const ENDPOINTS = {
 const send = (path, options) => {
   const headers = {};
 
-  if (options.body) {
+  // body là FormData (gửi file) thì để trình duyệt tự đặt Content-Type, và gửi nguyên không đổi.
+  // Các trường hợp còn lại body là object, gửi dưới dạng JSON.
+  const isFormData = options.body instanceof FormData;
+
+  if (options.body && !isFormData) {
     headers['Content-Type'] = 'application/json';
   }
 
@@ -22,7 +26,7 @@ const send = (path, options) => {
   return fetch(BASE_URL + path, {
     method: options.method || 'GET',
     headers: headers,
-    body: options.body ? JSON.stringify(options.body) : undefined,
+    body: isFormData || !options.body ? options.body : JSON.stringify(options.body),
   });
 };
 
@@ -50,7 +54,7 @@ const refreshAccessToken = async () => {
 // Hàm gọi API dùng chung.
 // request("/auth/login", { method: "POST", body: {...}, auth: true })
 //   - method: mặc định GET
-//   - body: object, sẽ được chuyển thành JSON
+//   - body: object (chuyển thành JSON) hoặc FormData (gửi file)
 //   - auth: true thì gửi kèm access_token (hết hạn sẽ tự refresh 1 lần)
 // Nếu API trả lỗi thì throw Error(message), error.status là mã HTTP.
 export const request = async (path, options = {}) => {

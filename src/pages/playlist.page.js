@@ -5,6 +5,7 @@ import { renderDetailHeader, renderDetailActions } from '../components/detail-he
 import { showToast } from '../components/toast';
 import { navigate } from '../router';
 import { refreshSidebar } from '../components/sidebar';
+import { openEditPlaylistModal } from '../components/edit-playlist.modal';
 import * as session from '../services/session';
 import * as playlistService from '../services/playlist.service';
 
@@ -48,6 +49,9 @@ const renderPlaylist = (playlist, tracks) => {
       ? renderTrackList(tracks.map((track) => toTrackRow(track)))
       : `<p class="section__message">This playlist is empty.</p>`;
 
+  // Playlist của chính mình (và đã đăng nhập): bấm ảnh để đổi ảnh, bấm tên để sửa
+  const isOwner = Boolean(playlist.is_owner) && session.getAccessToken() !== null;
+
   return `
     ${renderDetailHeader({
       image: playlist.image_url,
@@ -56,7 +60,9 @@ const renderPlaylist = (playlist, tracks) => {
       description: playlist.description,
       meta: `<strong>${escapeHtml(owner)}</strong> • ${songs}, ${formatTotalTime(playlist.total_duration)}`,
       centered: true,
+      editable: isOwner,
     })}
+    ${isOwner ? `<input id="cover-input" type="file" accept="image/*" hidden />` : ''}
     ${renderDetailActions(renderButtons(playlist), true)}
     ${trackListHtml}`;
 };
@@ -96,11 +102,31 @@ const bind = (params) => {
     }
   };
 
+  // Sau khi lưu tên / mô tả / ảnh: cập nhật dữ liệu đang giữ, vẽ lại trang và Sidebar
+  const applyUpdate = (updated) => {
+    playlist.name = updated.name;
+    playlist.description = updated.description;
+    playlist.image_url = updated.image_url;
+    playlist.is_public = updated.is_public;
+    view.innerHTML = renderPlaylist(playlist, tracks);
+    refreshSidebar(); // tên hoặc ảnh thay đổi nên danh sách bên Sidebar cũng phải đổi
+  };
+
   // Chỉ gắn 1 listener cho cả khung (event delegation),
   // nên vẽ lại innerHTML không làm mất sự kiện.
   view.addEventListener('click', async (e) => {
     const button = e.target.closest('[data-action]');
     if (!button) return;
+
+    // Hai nút này không gọi API ngay nên không khoá nút, cũng không vẽ lại trang
+    if (button.dataset.action === 'choose-cover') {
+      view.querySelector('#cover-input').click(); // mở hộp thoại chọn ảnh trên máy
+      return;
+    }
+    if (button.dataset.action === 'edit-details') {
+      openEditPlaylistModal(playlist, applyUpdate);
+      return;
+    }
 
     button.disabled = true;
     try {
@@ -109,6 +135,25 @@ const bind = (params) => {
     } catch (error) {
       showToast(error.message, 'error');
       button.disabled = false;
+    }
+  });
+
+  // Chọn ảnh xong thì upload rồi cập nhật playlist ngay (giữ nguyên tên và mô tả)
+  view.addEventListener('change', async (e) => {
+    if (e.target.id !== 'cover-input') return;
+
+    const file = e.target.files[0];
+    if (!file) return;
+
+    try {
+      const updated = await playlistService.savePlaylist(playlist, {
+        name: playlist.name,
+        description: playlist.description || '',
+        file: file,
+      });
+      applyUpdate(updated);
+    } catch (error) {
+      showToast(error.message, 'error');
     }
   });
 

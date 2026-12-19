@@ -10,6 +10,7 @@ import iconSearch from '../assets/icons/search.svg?raw';
 import iconList from '../assets/icons/menu.svg?raw';
 import iconGrid from '../assets/icons/grid.svg?raw';
 import iconCheck from '../assets/icons/check.svg?raw';
+import iconPlus from '../assets/icons/plus.svg?raw';
 import iconChevronDown from '../assets/icons/chevron-down.svg?raw';
 
 // Các bộ lọc (nút bên dưới tiêu đề)
@@ -148,11 +149,13 @@ export const mountSidebar = (root) => {
     <div class="flex h-full min-h-0 flex-col">
       <div class="flex items-center justify-between px-4 pt-4 pb-3">
         <h2 class="library__title">Your Library</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-action="create-playlist" aria-label="Create playlist" hidden>${iconPlus}</button>
       </div>
       <div id="library-controls"></div>
       <div id="library-list" class="library__list min-h-0 flex-1 overflow-y-auto px-2 pb-2"></div>
     </div>`;
 
+  const createButton = root.querySelector('[data-action=create-playlist]');
   const controlsBox = root.querySelector('#library-controls');
   const listBox = root.querySelector('#library-list');
 
@@ -247,6 +250,7 @@ export const mountSidebar = (root) => {
   };
 
   const drawAll = () => {
+    createButton.hidden = state.status === 'guest'; // chưa đăng nhập thì ẩn nút "+"
     drawControls();
     drawList();
   };
@@ -281,6 +285,20 @@ export const mountSidebar = (root) => {
     drawAll();
   };
 
+  // ----- Tạo playlist mới -----
+  // Gọi API tạo playlist tên "My Playlist" (API tự đánh số nếu trùng), rồi mở trang playlist đó
+  const createPlaylist = async (button) => {
+    button.disabled = true;
+    try {
+      const playlist = await playlistService.createPlaylist('My Playlist');
+      reloadLibrary(); // hiện playlist mới trong danh sách
+      navigate(`/playlist/${playlist.id}`);
+    } catch (error) {
+      showToast(error.message, 'error');
+    }
+    button.disabled = false;
+  };
+
   // ----- Các nút điều khiển (event delegation: 1 listener cho cả Sidebar) -----
   root.addEventListener('click', (e) => {
     const button = e.target.closest('[data-action]');
@@ -289,7 +307,9 @@ export const mountSidebar = (root) => {
     const action = button.dataset.action;
     const value = button.dataset.value;
 
-    if (action === 'toggle-filter') {
+    if (action === 'create-playlist') {
+      createPlaylist(button);
+    } else if (action === 'toggle-filter') {
       // Bấm lại nút đang chọn thì bỏ lọc (hiện tất cả)
       state.filter = state.filter === value ? null : value;
       drawAll();

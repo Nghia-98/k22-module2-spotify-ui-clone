@@ -7,13 +7,36 @@ import iconPlay from '../assets/icons/play.svg?raw';
 //   meta: đoạn HTML của dòng thông tin (người gọi tự escape chữ bên trong)
 //   round: true thì ảnh bo tròn (dùng cho nghệ sĩ)
 //   centered: true thì trên mobile canh giữa ảnh và chữ (từ md trở lên vẫn canh trái)
-export const renderDetailHeader = ({ image, type, title, description, meta, round, centered }) => {
+//   editable: true thì ảnh và tên bấm được (data-action "choose-cover" và "edit-details"),
+//             dùng cho playlist của chính mình
+export const renderDetailHeader = ({
+  image,
+  type,
+  title,
+  description,
+  meta,
+  round,
+  centered,
+  editable,
+}) => {
   const roundClass = round ? 'detail__cover--round' : '';
   const centerClass = centered ? 'self-center md:self-auto' : '';
-  const coverClass = `detail__cover ${roundClass} ${centerClass}`;
-  const cover = image
+
+  // Ảnh editable nằm trong nút bấm, nên việc canh giữa áp dụng cho nút thay vì ảnh
+  const coverClass = `detail__cover ${roundClass} ${editable ? '' : centerClass}`;
+  const coverImage = image
     ? `<img class="${coverClass}" src="${escapeHtml(image)}" alt="" />`
     : `<div class="${coverClass}"></div>`;
+  const cover = editable
+    ? `<button class="cover-picker ${centerClass}" type="button" data-action="choose-cover" aria-label="Choose photo">
+         ${coverImage}
+         <span class="cover-picker__hint">Choose photo</span>
+       </button>`
+    : coverImage;
+
+  const titleHtml = editable
+    ? `<button class="detail__title-btn" type="button" data-action="edit-details">${escapeHtml(title)}</button>`
+    : escapeHtml(title);
 
   const textClass = centered ? 'text-center md:text-left' : '';
 
@@ -26,7 +49,7 @@ export const renderDetailHeader = ({ image, type, title, description, meta, roun
       ${cover}
       <div class="min-w-0 ${textClass}">
         <p class="detail__type">${escapeHtml(type)}</p>
-        <h1 class="detail__title">${escapeHtml(title)}</h1>
+        <h1 class="detail__title">${titleHtml}</h1>
         ${descriptionHtml}
         <p class="detail__meta">${meta}</p>
       </div>
