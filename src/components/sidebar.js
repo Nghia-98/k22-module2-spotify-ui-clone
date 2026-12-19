@@ -149,7 +149,7 @@ export const mountSidebar = (root) => {
     <div class="flex h-full min-h-0 flex-col">
       <div class="flex items-center justify-between px-4 pt-4 pb-3">
         <h2 class="library__title">Your Library</h2>
-        <button class="icon-btn icon-btn--sm" type="button" data-action="create-playlist" aria-label="Create playlist" hidden>${iconPlus}</button>
+        <button class="icon-btn icon-btn--sm" type="button" data-action="create-playlist" aria-label="Create playlist" data-tooltip="Create playlist" data-tooltip-position="top" hidden>${iconPlus}</button>
       </div>
       <div id="library-controls"></div>
       <div id="library-list" class="library__list min-h-0 flex-1 overflow-y-auto px-2 pb-2"></div>
@@ -174,10 +174,10 @@ export const mountSidebar = (root) => {
     // Chưa bấm icon search thì chỉ có icon. Bấm rồi thì hiện ô nhập.
     const searchHtml = state.searchOpen
       ? `<div class="flex min-w-0 flex-1 items-center gap-1">
-           <button class="icon-btn icon-btn--sm" type="button" data-action="toggle-search" aria-label="Search in Your Library">${iconSearch}</button>
+           <button class="icon-btn icon-btn--sm" type="button" data-action="toggle-search" aria-label="Search in Your Library" data-tooltip="Search in Your Library">${iconSearch}</button>
            <input class="library__search" id="library-search" type="text" placeholder="Search in Your Library" autocomplete="off" value="${escapeHtml(state.keyword)}" />
          </div>`
-      : `<button class="icon-btn icon-btn--sm" type="button" data-action="toggle-search" aria-label="Search in Your Library">${iconSearch}</button>
+      : `<button class="icon-btn icon-btn--sm" type="button" data-action="toggle-search" aria-label="Search in Your Library" data-tooltip="Search in Your Library">${iconSearch}</button>
          <div class="flex-1"></div>`;
 
     // Khi ô tìm kiếm đang mở thì ẩn chữ của nút sắp xếp cho đỡ chật

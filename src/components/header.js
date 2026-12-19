@@ -27,7 +27,7 @@ const renderUser = (user, menuOpen) => {
   return `
     <div class="user-menu">
       <button class="user-menu__trigger flex items-center gap-2" type="button"
-        data-action="toggle-menu" aria-label="${escapeHtml(name)}" aria-expanded="${menuOpen}">
+        data-action="toggle-menu" aria-label="${escapeHtml(name)}" data-tooltip="${escapeHtml(name)}" aria-expanded="${menuOpen}">
         ${avatar}
         <span class="user-name">${escapeHtml(name)}</span>
       </button>
@@ -50,7 +50,7 @@ export const mountHeader = (root) => {
     <div class="flex h-full items-center gap-2 px-2">
       <a class="hidden shrink-0 md:ml-3 md:block" href="/" aria-label="Spotify">${LOGO}</a>
       <div class="flex min-w-0 flex-1 items-center gap-2 md:justify-center">
-        <a class="home-btn" href="/" aria-label="Home">${iconHome}</a>
+        <a class="home-btn" href="/" aria-label="Home" data-tooltip="Home">${iconHome}</a>
         <div class="search" id="header-search"></div>
       </div>
       <!-- min-w giữ độ rộng không đổi dù đang chờ / hiện avatar / hiện nút, để Home và Search không bị nhảy -->

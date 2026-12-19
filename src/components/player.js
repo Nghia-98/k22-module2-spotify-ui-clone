@@ -36,6 +36,12 @@ let root = null; // thẻ #player
 
 const find = (selector) => root.querySelector(selector);
 
+// Đặt tên cho nút: aria-label cho trình đọc màn hình, data-tooltip cho tooltip khi rê chuột
+const setLabel = (button, text) => {
+  button.setAttribute('aria-label', text);
+  button.dataset.tooltip = text;
+};
+
 const currentTrack = () => state.queue[state.order[state.position]];
 
 // Server trả link audio dạng http, trong khi trang deploy chạy https nên phải đổi sang https
@@ -109,7 +115,7 @@ const showControls = () => {
   const hasTrack = state.queue.length > 0;
 
   find('[data-action=toggle-play]').innerHTML = audio.paused ? iconPlay : iconPause;
-  find('[data-action=toggle-play]').setAttribute('aria-label', audio.paused ? 'Play' : 'Pause');
+  setLabel(find('[data-action=toggle-play]'), audio.paused ? 'Play' : 'Pause');
   find('[data-action=toggle-play]').disabled = !hasTrack;
   find('[data-action=previous]').disabled = !hasTrack;
   // Đang ở bài cuối và không repeat thì không có bài kế tiếp
@@ -118,6 +124,8 @@ const showControls = () => {
 
   find('[data-action=shuffle]').classList.toggle('player__btn--active', state.shuffle);
   find('[data-action=repeat]').classList.toggle('player__btn--active', state.repeat);
+  setLabel(find('[data-action=shuffle]'), state.shuffle ? 'Disable shuffle' : 'Enable shuffle');
+  setLabel(find('[data-action=repeat]'), state.repeat ? 'Disable repeat' : 'Enable repeat');
 
   showPlayingRow(); // gọi mỗi khi đổi bài hoặc play / pause
 };
@@ -134,7 +142,7 @@ const showVolume = () => {
   if (isSilent) icon = iconVolumeMute;
   else if (level < 0.5) icon = iconVolumeLow;
   find('[data-action=mute]').innerHTML = icon;
-  find('[data-action=mute]').setAttribute('aria-label', isSilent ? 'Unmute' : 'Mute');
+  setLabel(find('[data-action=mute]'), isSilent ? 'Unmute' : 'Mute');
 };
 
 // ----- Điều khiển phát nhạc -----
@@ -257,11 +265,11 @@ export const mountPlayer = (element) => {
       <div class="flex min-w-0 items-center gap-3 md:col-start-1 md:row-start-1 md:row-span-2" data-role="info"></div>
 
       <div class="flex items-center justify-center gap-2 md:col-start-2">
-        <button class="player__btn hidden items-center justify-center md:flex" type="button" data-action="shuffle" aria-label="Shuffle">${iconShuffle}</button>
-        <button class="player__btn flex items-center justify-center" type="button" data-action="previous" aria-label="Previous">${iconPrevious}</button>
-        <button class="player__play flex items-center justify-center" type="button" data-action="toggle-play" aria-label="Play">${iconPlay}</button>
-        <button class="player__btn flex items-center justify-center" type="button" data-action="next" aria-label="Next">${iconNext}</button>
-        <button class="player__btn hidden items-center justify-center md:flex" type="button" data-action="repeat" aria-label="Repeat">${iconRepeat}</button>
+        <button class="player__btn hidden items-center justify-center md:flex" type="button" data-action="shuffle" data-tooltip-position="top" aria-label="Shuffle">${iconShuffle}</button>
+        <button class="player__btn flex items-center justify-center" type="button" data-action="previous" data-tooltip-position="top" aria-label="Previous" data-tooltip="Previous">${iconPrevious}</button>
+        <button class="player__play flex items-center justify-center" type="button" data-action="toggle-play" data-tooltip-position="top" aria-label="Play">${iconPlay}</button>
+        <button class="player__btn flex items-center justify-center" type="button" data-action="next" data-tooltip-position="top" aria-label="Next" data-tooltip="Next">${iconNext}</button>
+        <button class="player__btn hidden items-center justify-center md:flex" type="button" data-action="repeat" data-tooltip-position="top" aria-label="Repeat">${iconRepeat}</button>
       </div>
 
       <div class="col-span-2 flex items-center gap-2 md:col-span-1 md:col-start-2 md:w-full md:max-w-180 md:justify-self-center">
@@ -271,7 +279,7 @@ export const mountPlayer = (element) => {
       </div>
 
       <div class="hidden items-center justify-end gap-2 md:col-start-3 md:row-start-1 md:row-span-2 md:flex">
-        <button class="player__btn flex items-center justify-center" type="button" data-action="mute" aria-label="Mute"></button>
+        <button class="player__btn flex items-center justify-center" type="button" data-action="mute" data-tooltip-position="top" aria-label="Mute"></button>
         <input class="slider player__volume-slider" type="range" min="0" max="1" step="0.01" value="0.7" data-role="volume" aria-label="Volume" />
       </div>
     </div>`;

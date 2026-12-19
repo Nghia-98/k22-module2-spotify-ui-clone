@@ -1168,3 +1168,20 @@ img.is-broken {
 .slider:hover::-moz-range-thumb {
   opacity: 1;
 }
+
+/* ===== Tooltip (kích thước, màu, đổ bóng đo từ Spotify thật) ===== */
+.tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 458px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--color-elevated);
+  color: #fff;
+  font-size: 14px;
+  box-shadow:
+    0 16px 24px rgb(0 0 0 / 30%),
+    0 6px 8px rgb(0 0 0 / 20%);
+  pointer-events: none; /* chuột không bị tooltip chặn */
+  animation: fade-in 0.15s;
+}
