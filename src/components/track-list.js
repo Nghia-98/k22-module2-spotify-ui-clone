@@ -10,6 +10,12 @@ const renderRow = (row, index, showAlbum) => {
     ? `<img class="track-row__image" src="${escapeHtml(row.image)}" alt="" loading="lazy" />`
     : `<div class="track-row__image"></div>`;
 
+  // Một số bài hát không thuộc album nào (albumTitle là null): để trống, không tạo link
+  const albumHtml =
+    row.albumId && row.albumTitle
+      ? `<a class="track-row__album hidden min-w-0 flex-1 md:block" href="/album/${escapeHtml(row.albumId)}">${escapeHtml(row.albumTitle)}</a>`
+      : `<span class="hidden min-w-0 flex-1 md:block"></span>`;
+
   return `
     <div class="track-row flex items-center gap-3">
       <span class="track-row__number w-6 shrink-0 text-center">${index + 1}</span>
@@ -20,11 +26,7 @@ const renderRow = (row, index, showAlbum) => {
           <a class="track-row__artist" href="/artist/${escapeHtml(row.artistId)}">${escapeHtml(row.artistName)}</a>
         </div>
       </div>
-      ${
-        showAlbum
-          ? `<a class="track-row__album hidden min-w-0 flex-1 md:block" href="/album/${escapeHtml(row.albumId)}">${escapeHtml(row.albumTitle)}</a>`
-          : ''
-      }
+      ${showAlbum ? albumHtml : ''}
       <span class="track-row__time w-12 shrink-0 text-right">${formatTime(row.duration)}</span>
     </div>`;
 };
