@@ -73,6 +73,7 @@ export const mountHeader = (root) => {
   const handleAuthSuccess = (user) => {
     currentUser = user;
     render();
+    navigate(location.pathname); // tải lại trang đang xem, vì nội dung có thể khác khi đã đăng nhập
   };
 
   const handleLogout = () => {

@@ -14,3 +14,25 @@ export const getPlaylistTracks = async (id) => {
   const data = await request(`/playlists/${id}/tracks`, { auth: true });
   return data.tracks;
 };
+
+// Các hàm dưới đây cần đăng nhập (đều gửi kèm token)
+
+// Cập nhật playlist. data = { name, description, is_public }
+// Trả về playlist sau khi cập nhật (is_public trả về 1 hoặc 0)
+export const updatePlaylist = async (id, data) => {
+  const result = await request(`/playlists/${id}`, { method: "PUT", body: data, auth: true });
+  return result.playlist;
+};
+
+export const deletePlaylist = async (id) => {
+  await request(`/playlists/${id}`, { method: "DELETE", auth: true });
+};
+
+// Follow / Unfollow: API trả về { is_following: true/false }
+export const followPlaylist = async (id) => {
+  return await request(`/playlists/${id}/follow`, { method: "POST", auth: true });
+};
+
+export const unfollowPlaylist = async (id) => {
+  return await request(`/playlists/${id}/follow`, { method: "DELETE", auth: true });
+};
