@@ -26,7 +26,7 @@ const renderUser = (user, menuOpen) => {
   return `
     <div class="user-menu">
       <button class="user-menu__trigger flex items-center gap-2" type="button"
-        data-action="toggle-menu" aria-expanded="${menuOpen}">
+        data-action="toggle-menu" aria-label="${escapeHtml(name)}" aria-expanded="${menuOpen}">
         ${avatar}
         <span class="user-name">${escapeHtml(name)}</span>
       </button>
@@ -53,7 +53,7 @@ export const mountHeader = (root) => {
         <div class="search" id="header-search"></div>
       </div>
       <!-- min-w giữ độ rộng không đổi dù đang chờ / hiện avatar / hiện nút, để Home và Search không bị nhảy -->
-      <div class="flex min-w-48 shrink-0 items-center justify-end gap-2 md:min-w-60" id="header-actions"></div>
+      <div class="flex min-w-10 shrink-0 items-center justify-end gap-2 md:min-w-60" id="header-actions"></div>
     </div>`;
 
   const actionsBox = root.querySelector("#header-actions");

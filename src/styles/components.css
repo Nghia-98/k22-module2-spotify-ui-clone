@@ -193,6 +193,131 @@
   font-weight: 700;
 }
 
+/* ===== Trang chi tiết (Playlist / Artist / Album / Track) ===== */
+.detail__cover {
+  display: block;
+  flex-shrink: 0;
+  width: 160px;
+  height: 160px;
+  border-radius: 4px;
+  background: var(--color-elevated);
+  box-shadow: 0 4px 60px rgb(0 0 0 / 50%);
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .detail__cover {
+    width: 232px;
+    height: 232px;
+  }
+}
+.detail__type {
+  font-size: 14px;
+  font-weight: 700;
+}
+.detail__title {
+  margin: 4px 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .detail__title {
+    font-size: 56px;
+  }
+}
+.detail__description {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--color-sub);
+  white-space: pre-line; /* giữ các lần xuống dòng trong mô tả */
+}
+.detail__meta {
+  font-size: 14px;
+}
+.detail__actions {
+  margin: 24px 0;
+}
+
+/* Nút Play tròn màu xanh */
+.play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  color: var(--color-text-dark);
+  transition: transform 0.1s, background 0.2s;
+}
+.play-btn:hover {
+  background: var(--color-brand-hover);
+  transform: scale(1.04);
+}
+.play-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ===== Danh sách bài hát ===== */
+.track-list__head {
+  margin-bottom: 8px;
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--color-elevated);
+  font-size: 14px;
+  color: var(--color-sub);
+}
+.track-list__clock svg {
+  width: 16px;
+  height: 16px;
+}
+.track-row {
+  padding: 8px;
+  border-radius: 4px;
+}
+.track-row:hover {
+  background: var(--color-surface-hover);
+}
+.track-row__number,
+.track-row__album,
+.track-row__time {
+  font-size: 14px;
+  color: var(--color-sub);
+}
+.track-row__image {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background: var(--color-elevated);
+  object-fit: cover;
+}
+.track-row__title,
+.track-row__artist,
+.track-row__album {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.track-row__title,
+.track-row__artist {
+  display: block;
+}
+.track-row__artist {
+  font-size: 14px;
+  color: var(--color-sub);
+}
+.track-row__title:hover,
+.track-row__artist:hover,
+.track-row__album:hover {
+  text-decoration: underline;
+}
+.track-row__artist:hover,
+.track-row__album:hover {
+  color: #fff;
+}
+
 /* ===== Mục trên trang (tiêu đề + danh sách thẻ) ===== */
 .section {
   margin-bottom: 32px;
@@ -261,19 +386,16 @@
   color: var(--color-sub);
 }
 
-/* Tên người dùng ở header: mobile cắt bớt, từ md trở lên hiện đủ */
+/* Tên người dùng ở header: mobile ẩn đi (chỉ còn avatar chữ cái đầu), từ md trở lên mới hiện */
 .user-name {
-  max-width: 112px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: none;
   font-size: 14px;
   font-weight: 700;
 }
 
 @media (min-width: 768px) {
   .user-name {
-    max-width: none;
+    display: block;
   }
 }
 
@@ -283,7 +405,7 @@
 }
 
 .user-menu__trigger {
-  padding: 4px 12px 4px 4px;
+  padding: 4px; /* mobile: chỉ có avatar tròn */
   border-radius: 9999px;
   background: var(--color-surface);
   color: inherit;
@@ -291,6 +413,12 @@
 
 .user-menu__trigger:hover {
   background: var(--color-elevated);
+}
+
+@media (min-width: 768px) {
+  .user-menu__trigger {
+    padding: 4px 12px 4px 4px; /* có thêm tên bên phải avatar */
+  }
 }
 
 .user-menu__list {
