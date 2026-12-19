@@ -1,4 +1,4 @@
-import { request } from "./http";
+import { request } from './http';
 
 const ENDPOINTS = {
   detail: (id) => `/playlists/${id}`,
@@ -26,19 +26,19 @@ export const getPlaylistTracks = async (id) => {
 // Cập nhật playlist. data = { name, description, is_public }
 // Trả về playlist sau khi cập nhật (is_public trả về 1 hoặc 0)
 export const updatePlaylist = async (id, data) => {
-  const result = await request(ENDPOINTS.detail(id), { method: "PUT", body: data, auth: true });
+  const result = await request(ENDPOINTS.detail(id), { method: 'PUT', body: data, auth: true });
   return result.playlist;
 };
 
 export const deletePlaylist = async (id) => {
-  await request(ENDPOINTS.detail(id), { method: "DELETE", auth: true });
+  await request(ENDPOINTS.detail(id), { method: 'DELETE', auth: true });
 };
 
 // Follow / Unfollow: API trả về { is_following: true/false }
 export const followPlaylist = async (id) => {
-  return await request(ENDPOINTS.follow(id), { method: "POST", auth: true });
+  return await request(ENDPOINTS.follow(id), { method: 'POST', auth: true });
 };
 
 export const unfollowPlaylist = async (id) => {
-  return await request(ENDPOINTS.follow(id), { method: "DELETE", auth: true });
+  return await request(ENDPOINTS.follow(id), { method: 'DELETE', auth: true });
 };

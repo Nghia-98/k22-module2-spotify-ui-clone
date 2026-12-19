@@ -1,10 +1,10 @@
-import { escapeHtml } from "../utils/dom";
+import { escapeHtml } from '../utils/dom';
 
 // Thẻ hiển thị 1 bài hát / nghệ sĩ / album / playlist.
 // card = { href, image, title, subtitle, round }
 //   round: true thì ảnh bo tròn (dùng cho nghệ sĩ)
 export const renderCard = ({ href, image, title, subtitle, round }) => {
-  const imageClass = round ? "card__image card__image--round" : "card__image";
+  const imageClass = round ? 'card__image card__image--round' : 'card__image';
 
   // Không có ảnh thì hiện ô xám thay thế
   const imageHtml = image
@@ -15,7 +15,7 @@ export const renderCard = ({ href, image, title, subtitle, round }) => {
     <a class="card" href="${escapeHtml(href)}">
       ${imageHtml}
       <p class="card__title">${escapeHtml(title)}</p>
-      <p class="card__subtitle">${escapeHtml(subtitle || "")}</p>
+      <p class="card__subtitle">${escapeHtml(subtitle || '')}</p>
     </a>`;
 };
 
@@ -25,10 +25,10 @@ export const renderCard = ({ href, image, title, subtitle, round }) => {
 // collapsed = true: chỉ hiện 1 hàng đầu (kiểu "Show all" của Spotify):
 //   hàng đầu cao theo nội dung, các hàng sau cao 0 và bị cắt đi.
 export const renderCardGrid = (cards, collapsed) => {
-  const rowClass = collapsed ? "gap-x-2 grid-rows-1 auto-rows-[0] overflow-hidden" : "gap-2";
+  const rowClass = collapsed ? 'gap-x-2 grid-rows-1 auto-rows-[0] overflow-hidden' : 'gap-2';
 
   return `
     <div class="grid grid-cols-2 ${rowClass} lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
-      ${cards.map((card) => renderCard(card)).join("")}
+      ${cards.map((card) => renderCard(card)).join('')}
     </div>`;
 };

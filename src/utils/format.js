@@ -2,7 +2,7 @@
 export const formatTime = (seconds) => {
   const minutes = Math.floor(seconds / 60);
   const restSeconds = seconds % 60;
-  return `${minutes}:${String(restSeconds).padStart(2, "0")}`;
+  return `${minutes}:${String(restSeconds).padStart(2, '0')}`;
 };
 
 // Đổi tổng số giây thành chữ dễ đọc.

@@ -1,10 +1,10 @@
-import { request } from "./http";
-import { saveSession } from "./session";
+import { request } from './http';
+import { saveSession } from './session';
 
 const ENDPOINTS = {
-  me: "/users/me",
-  register: "/auth/register",
-  login: "/auth/login",
+  me: '/users/me',
+  register: '/auth/register',
+  login: '/auth/login',
 };
 
 // Lấy thông tin người dùng đang đăng nhập (cần access_token)
@@ -21,7 +21,7 @@ export const register = async ({ username, email, password, display_name, bio, c
   if (country) body.country = country;
 
   const data = await request(ENDPOINTS.register, {
-    method: "POST",
+    method: 'POST',
     body: body,
   });
 
@@ -31,13 +31,13 @@ export const register = async ({ username, email, password, display_name, bio, c
 
 export const login = async ({ email, password }) => {
   const data = await request(ENDPOINTS.login, {
-    method: "POST",
+    method: 'POST',
     body: { email, password },
   });
 
   // Kiểm tra trước khi lưu token, để không lưu token của một lần đăng nhập bị coi là lỗi
   if (!data.user) {
-    throw new Error("Login failed. Please try again.");
+    throw new Error('Login failed. Please try again.');
   }
 
   saveSession(data);

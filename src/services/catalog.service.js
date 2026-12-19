@@ -1,10 +1,10 @@
-import { request } from "./http";
+import { request } from './http';
 
 const ENDPOINTS = {
-  trendingTracks: "/tracks/trending",
-  trendingArtists: "/artists/trending",
-  popularAlbums: "/albums/popular",
-  playlists: "/playlists",
+  trendingTracks: '/tracks/trending',
+  trendingArtists: '/artists/trending',
+  popularAlbums: '/albums/popular',
+  playlists: '/playlists',
 };
 
 // Các API công khai của trang chủ (không cần đăng nhập).

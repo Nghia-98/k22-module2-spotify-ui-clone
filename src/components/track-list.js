@@ -1,6 +1,6 @@
-import { escapeHtml } from "../utils/dom";
-import { formatTime } from "../utils/format";
-import iconClock from "../assets/icons/clock.svg?raw";
+import { escapeHtml } from '../utils/dom';
+import { formatTime } from '../utils/format';
+import iconClock from '../assets/icons/clock.svg?raw';
 
 // Bảng danh sách bài hát, dùng cho các trang chi tiết.
 // rows là mảng, mỗi phần tử: { id, title, image, artistId, artistName, albumId, albumTitle, duration }
@@ -23,7 +23,7 @@ const renderRow = (row, index, showAlbum) => {
       ${
         showAlbum
           ? `<a class="track-row__album hidden min-w-0 flex-1 md:block" href="/album/${escapeHtml(row.albumId)}">${escapeHtml(row.albumTitle)}</a>`
-          : ""
+          : ''
       }
       <span class="track-row__time w-12 shrink-0 text-right">${formatTime(row.duration)}</span>
     </div>`;
@@ -35,8 +35,8 @@ export const renderTrackList = (rows, showAlbum = true) => {
     <div class="track-list__head flex items-center gap-3">
       <span class="w-6 shrink-0 text-center">#</span>
       <span class="min-w-0 flex-1">Title</span>
-      ${showAlbum ? `<span class="hidden min-w-0 flex-1 md:block">Album</span>` : ""}
+      ${showAlbum ? `<span class="hidden min-w-0 flex-1 md:block">Album</span>` : ''}
       <span class="track-list__clock flex w-12 shrink-0 justify-end">${iconClock}</span>
     </div>
-    ${rows.map((row, index) => renderRow(row, index, showAlbum)).join("")}`;
+    ${rows.map((row, index) => renderRow(row, index, showAlbum)).join('')}`;
 };

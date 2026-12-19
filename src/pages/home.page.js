@@ -1,14 +1,14 @@
-import { renderCardGrid } from "../components/card";
-import { showToast } from "../components/toast";
-import { escapeHtml } from "../utils/dom";
-import * as catalogService from "../services/catalog.service";
+import { renderCardGrid } from '../components/card';
+import { showToast } from '../components/toast';
+import { escapeHtml } from '../utils/dom';
+import * as catalogService from '../services/catalog.service';
 
 // Mỗi mục trên trang chủ gồm: tiêu đề, hàm gọi API, và cách đổi 1 item thành thẻ.
 // load(offset): lấy danh sách. paginated: true thì có nút "Show more" để tải thêm.
 // Thêm/bớt mục chỉ cần sửa mảng này.
 const SECTIONS = [
   {
-    id: "hits",
+    id: 'hits',
     title: "Today's biggest hits",
     load: catalogService.getTrendingTracks,
     toCard: (track) => ({
@@ -19,20 +19,20 @@ const SECTIONS = [
     }),
   },
   {
-    id: "artists",
-    title: "Trending artists",
+    id: 'artists',
+    title: 'Trending artists',
     load: catalogService.getTrendingArtists,
     toCard: (artist) => ({
       href: `/artist/${artist.id}`,
       image: artist.image_url,
       title: artist.name,
-      subtitle: "Artist",
+      subtitle: 'Artist',
       round: true,
     }),
   },
   {
-    id: "albums",
-    title: "Popular albums",
+    id: 'albums',
+    title: 'Popular albums',
     load: catalogService.getPopularAlbums,
     toCard: (album) => ({
       href: `/album/${album.id}`,
@@ -42,8 +42,8 @@ const SECTIONS = [
     }),
   },
   {
-    id: "playlists",
-    title: "All playlists",
+    id: 'playlists',
+    title: 'All playlists',
     load: catalogService.getPlaylists,
     paginated: true,
     toCard: (playlist) => ({
@@ -72,10 +72,10 @@ const render = () => {
           ? `<div class="mt-4 flex justify-center">
                <button class="btn btn--light" type="button" id="more-${section.id}" hidden>Show more</button>
              </div>`
-          : ""
+          : ''
       }
     </section>`
-  ).join("");
+  ).join('');
 };
 
 // Gắn dữ liệu và sự kiện cho một mục.
@@ -93,9 +93,12 @@ const bindSection = (section) => {
 
   // Vẽ lại danh sách và cập nhật 2 nút theo trạng thái hiện tại
   const draw = () => {
-    box.innerHTML = renderCardGrid(items.map((item) => section.toCard(item)), !expanded);
+    box.innerHTML = renderCardGrid(
+      items.map((item) => section.toCard(item)),
+      !expanded
+    );
     toggleBtn.hidden = false;
-    toggleBtn.textContent = expanded ? "Show less" : "Show all";
+    toggleBtn.textContent = expanded ? 'Show less' : 'Show all';
     if (moreBtn) moreBtn.hidden = !(expanded && hasMore);
   };
 
@@ -107,22 +110,22 @@ const bindSection = (section) => {
     hasMore = section.paginated && pageItems.length === catalogService.PAGE_SIZE;
   };
 
-  toggleBtn.addEventListener("click", () => {
+  toggleBtn.addEventListener('click', () => {
     expanded = !expanded;
     draw();
   });
 
   if (moreBtn) {
-    moreBtn.addEventListener("click", async () => {
+    moreBtn.addEventListener('click', async () => {
       moreBtn.disabled = true;
-      moreBtn.textContent = "Loading...";
+      moreBtn.textContent = 'Loading...';
       try {
         await loadPage();
       } catch (error) {
-        showToast(error.message, "error");
+        showToast(error.message, 'error');
       }
       moreBtn.disabled = false;
-      moreBtn.textContent = "Show more";
+      moreBtn.textContent = 'Show more';
       draw();
     });
   }
@@ -146,4 +149,4 @@ const bind = () => {
   SECTIONS.forEach((section) => bindSection(section));
 };
 
-export default { path: "/", render, bind };
+export default { path: '/', render, bind };

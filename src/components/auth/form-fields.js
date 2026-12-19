@@ -2,19 +2,19 @@
 // vẽ ô nhập, hiện lỗi dưới ô, nút ẩn/hiện mật khẩu.
 
 // Icon từ Figma design system. "?raw" = lấy nội dung file SVG dưới dạng chuỗi
-import iconEye from "../../assets/icons/eye.svg?raw"; // đang ẩn mật khẩu
-import iconEyeOff from "../../assets/icons/eye-off.svg?raw"; // đang hiện mật khẩu
+import iconEye from '../../assets/icons/eye.svg?raw'; // đang ẩn mật khẩu
+import iconEyeOff from '../../assets/icons/eye-off.svg?raw'; // đang hiện mật khẩu
 
 // Vẽ phần nhập liệu: textarea, ô mật khẩu (có nút ẩn/hiện) hoặc input thường
 const renderControl = (prefix, field) => {
   const id = `${prefix}-${field.name}`;
 
-  if (field.type === "textarea") {
+  if (field.type === 'textarea') {
     return `<textarea class="field__input field__input--textarea" id="${id}"
       name="${field.name}" placeholder="${field.placeholder}"></textarea>`;
   }
 
-  if (field.type === "password") {
+  if (field.type === 'password') {
     return `
       <div class="field__control">
         <input class="field__input field__input--password" id="${id}" name="${field.name}"
@@ -42,10 +42,10 @@ export const showFieldError = (form, name, message) => {
   const field = form.querySelector(`[data-field="${name}"]`);
   if (!field) return;
 
-  const errorEl = field.querySelector(".field__error");
-  field.classList.toggle("field--error", message !== "");
+  const errorEl = field.querySelector('.field__error');
+  field.classList.toggle('field--error', message !== '');
   errorEl.textContent = message;
-  errorEl.hidden = message === "";
+  errorEl.hidden = message === '';
 };
 
 // Validate tất cả ô theo danh sách fields, hiện lỗi dưới từng ô.
@@ -55,7 +55,7 @@ export const validateFields = (form, fields, data) => {
   fields.forEach((field) => {
     const message = field.validate(data[field.name]);
     showFieldError(form, field.name, message);
-    if (message !== "") isValid = false;
+    if (message !== '') isValid = false;
   });
   return isValid;
 };
@@ -64,18 +64,18 @@ export const validateFields = (form, fields, data) => {
 //  - gõ lại vào ô nào thì xoá lỗi của ô đó
 //  - bấm nút con mắt thì đổi ô mật khẩu giữa dạng ẩn (password) và hiện (text)
 export const bindFormEvents = (form) => {
-  form.addEventListener("input", (e) => {
-    showFieldError(form, e.target.name, "");
+  form.addEventListener('input', (e) => {
+    showFieldError(form, e.target.name, '');
   });
 
-  form.addEventListener("click", (e) => {
-    const toggleBtn = e.target.closest(".field__toggle");
+  form.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('.field__toggle');
     if (!toggleBtn) return;
 
-    const input = toggleBtn.parentElement.querySelector("input");
-    const willShow = input.type === "password";
-    input.type = willShow ? "text" : "password";
+    const input = toggleBtn.parentElement.querySelector('input');
+    const willShow = input.type === 'password';
+    input.type = willShow ? 'text' : 'password';
     toggleBtn.innerHTML = willShow ? iconEyeOff : iconEye;
-    toggleBtn.setAttribute("aria-label", willShow ? "Hide password" : "Show password");
+    toggleBtn.setAttribute('aria-label', willShow ? 'Hide password' : 'Show password');
   });
 };

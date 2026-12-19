@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "./components.css";
+@import 'tailwindcss';
+@import './components.css';
 
 /*
   Design tokens. Màu thương hiệu (xanh, màu trang trí) lấy từ "The Unofficial Spotify
@@ -35,7 +35,7 @@
   --color-mellow-yellow: #f6c874;
   --color-pink-moon: #e578a1;
 
-  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
   --radius-card: 8px;
 }
 
@@ -52,12 +52,12 @@ body {
   Thêm nút mới không cần nhớ viết cursor nữa.
 */
 button,
-[role="button"],
+[role='button'],
 [data-action],
 select,
-input[type="range"],
-input[type="checkbox"],
-input[type="file"] {
+input[type='range'],
+input[type='checkbox'],
+input[type='file'] {
   cursor: pointer;
 }
 button:disabled {
@@ -65,4 +65,7 @@ button:disabled {
 }
 
 /* scrollbar mảnh kiểu Spotify */
-* { scrollbar-width: thin; scrollbar-color: #535353 transparent; }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #535353 transparent;
+}

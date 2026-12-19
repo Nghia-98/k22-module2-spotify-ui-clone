@@ -1,12 +1,12 @@
-import { escapeHtml } from "../utils/dom";
-import { openRegisterModal } from "./auth/register.modal";
-import { openLoginModal } from "./auth/login.modal";
-import { navigate } from "../router";
-import { mountSearch } from "./search";
-import * as authService from "../services/auth.service";
-import * as session from "../services/session";
-import iconHome from "../assets/icons/home.svg?raw";
-import logoUrl from "../assets/logo.png"; // import ảnh: Vite trả về đường dẫn tới file
+import { escapeHtml } from '../utils/dom';
+import { openRegisterModal } from './auth/register.modal';
+import { openLoginModal } from './auth/login.modal';
+import { navigate } from '../router';
+import { mountSearch } from './search';
+import * as authService from '../services/auth.service';
+import * as session from '../services/session';
+import iconHome from '../assets/icons/home.svg?raw';
+import logoUrl from '../assets/logo.png'; // import ảnh: Vite trả về đường dẫn tới file
 
 // Logo có màu nên dùng thẻ <img> (khác icon dùng currentColor)
 const LOGO = `<img src="${logoUrl}" alt="Spotify" width="32" height="32" />`;
@@ -18,7 +18,7 @@ const guestActions = `
 
 // Khi đã đăng nhập: bấm avatar + tên để mở menu (có nút Log out)
 const renderUser = (user, menuOpen) => {
-  const name = user.display_name || user.username || "";
+  const name = user.display_name || user.username || '';
   const avatar = user.avatar_url
     ? `<img class="avatar" src="${escapeHtml(user.avatar_url)}" alt="" />`
     : `<span class="avatar">${escapeHtml(name.charAt(0).toUpperCase())}</span>`;
@@ -30,7 +30,7 @@ const renderUser = (user, menuOpen) => {
         ${avatar}
         <span class="user-name">${escapeHtml(name)}</span>
       </button>
-      <div class="user-menu__list" ${menuOpen ? "" : "hidden"}>
+      <div class="user-menu__list" ${menuOpen ? '' : 'hidden'}>
         <button class="user-menu__item" type="button" data-action="logout">Log out</button>
       </div>
     </div>`;
@@ -56,14 +56,14 @@ export const mountHeader = (root) => {
       <div class="flex min-w-10 shrink-0 items-center justify-end gap-2 md:min-w-60" id="header-actions"></div>
     </div>`;
 
-  const actionsBox = root.querySelector("#header-actions");
-  mountSearch(root.querySelector("#header-search"));
+  const actionsBox = root.querySelector('#header-actions');
+  mountSearch(root.querySelector('#header-search'));
 
   const render = () => {
     if (currentUser) {
       actionsBox.innerHTML = renderUser(currentUser, menuOpen);
     } else if (isLoading) {
-      actionsBox.innerHTML = "";
+      actionsBox.innerHTML = '';
     } else {
       actionsBox.innerHTML = guestActions;
     }
@@ -81,31 +81,31 @@ export const mountHeader = (root) => {
     currentUser = null;
     menuOpen = false;
     render();
-    navigate("/"); // quay về trang chủ
+    navigate('/'); // quay về trang chủ
   };
 
   // Chỉ gắn 1 listener cho cả header (event delegation),
   // nên vẽ lại innerHTML không làm mất sự kiện.
-  root.addEventListener("click", (e) => {
-    const button = e.target.closest("[data-action]");
+  root.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-action]');
     if (!button) return;
 
     const action = button.dataset.action;
-    if (action === "open-register") {
+    if (action === 'open-register') {
       openRegisterModal(handleAuthSuccess);
-    } else if (action === "open-login") {
+    } else if (action === 'open-login') {
       openLoginModal(handleAuthSuccess);
-    } else if (action === "toggle-menu") {
+    } else if (action === 'toggle-menu') {
       menuOpen = !menuOpen;
       render();
-    } else if (action === "logout") {
+    } else if (action === 'logout') {
       handleLogout();
     }
   });
 
   // Bấm ra ngoài menu thì đóng menu
-  document.addEventListener("click", (e) => {
-    if (menuOpen && !e.target.closest(".user-menu")) {
+  document.addEventListener('click', (e) => {
+    if (menuOpen && !e.target.closest('.user-menu')) {
       menuOpen = false;
       render();
     }
@@ -115,7 +115,8 @@ export const mountHeader = (root) => {
 
   // Mở lại trang: khôi phục phiên đăng nhập từ token đã lưu
   if (isLoading) {
-    authService.fetchCurrentUser()
+    authService
+      .fetchCurrentUser()
       .then((user) => {
         currentUser = user;
       })

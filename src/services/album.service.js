@@ -1,4 +1,4 @@
-import { request } from "./http";
+import { request } from './http';
 
 const ENDPOINTS = {
   detail: (id) => `/albums/${id}`,
@@ -21,10 +21,10 @@ export const getAlbumTracks = async (id) => {
 
 // Thích album (Save to Your Library). Cần đăng nhập.
 export const likeAlbum = async (id) => {
-  return await request(ENDPOINTS.like(id), { method: "POST", auth: true });
+  return await request(ENDPOINTS.like(id), { method: 'POST', auth: true });
 };
 
 // Bỏ thích album (Remove from Your Library). Cần đăng nhập.
 export const unlikeAlbum = async (id) => {
-  return await request(ENDPOINTS.like(id), { method: "DELETE", auth: true });
+  return await request(ENDPOINTS.like(id), { method: 'DELETE', auth: true });
 };

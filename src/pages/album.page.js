@@ -1,10 +1,10 @@
-import { escapeHtml } from "../utils/dom";
-import { formatTotalTime } from "../utils/format";
-import { renderTrackList } from "../components/track-list";
-import { renderDetailHeader, renderDetailActions } from "../components/detail-header";
-import { showToast } from "../components/toast";
-import * as session from "../services/session";
-import * as albumService from "../services/album.service";
+import { escapeHtml } from '../utils/dom';
+import { formatTotalTime } from '../utils/format';
+import { renderTrackList } from '../components/track-list';
+import { renderDetailHeader, renderDetailActions } from '../components/detail-header';
+import { showToast } from '../components/toast';
+import * as session from '../services/session';
+import * as albumService from '../services/album.service';
 
 // Đổi 1 bài hát trong response của API thành dạng mà track-list cần.
 // Bài hát của album không có tên album, nên lấy từ chính album.
@@ -23,15 +23,15 @@ const toTrackRow = (track, album) => {
 
 // Nút Save / Remove to Your Library. Chỉ hiện khi đã đăng nhập (API cần token).
 const renderButtons = (album) => {
-  if (session.getAccessToken() === null) return "";
+  if (session.getAccessToken() === null) return '';
 
-  const text = album.is_liked ? "Remove from Your Library" : "Save to Your Library";
+  const text = album.is_liked ? 'Remove from Your Library' : 'Save to Your Library';
   return `<button class="btn btn--outline" type="button" data-action="toggle-like">${text}</button>`;
 };
 
 const renderAlbum = (album, tracks) => {
-  const songs = album.total_tracks === 1 ? "1 song" : `${album.total_tracks} songs`;
-  const plays = Number(album.play_count).toLocaleString("en-US");
+  const songs = album.total_tracks === 1 ? '1 song' : `${album.total_tracks} songs`;
+  const plays = Number(album.play_count).toLocaleString('en-US');
 
   // Người sở hữu album là nghệ sĩ, bấm vào để sang trang nghệ sĩ
   const owner = `<a href="/artist/${escapeHtml(album.artist_id)}"><strong>${escapeHtml(album.artist_name)}</strong></a>`;
@@ -47,7 +47,7 @@ const renderAlbum = (album, tracks) => {
   return `
     ${renderDetailHeader({
       image: album.cover_image_url,
-      type: "Album",
+      type: 'Album',
       title: album.title,
       description: album.description,
       meta: `${owner} • ${songs}, ${formatTotalTime(album.total_duration)} • ${plays} plays`,
@@ -63,15 +63,15 @@ const render = () => {
 
 const bind = (params) => {
   // Lấy khung ngay bây giờ để nếu người dùng chuyển trang sớm thì không điền nhầm sang trang khác
-  const view = document.querySelector("#album-view");
+  const view = document.querySelector('#album-view');
 
   let album = null;
   let tracks = [];
 
   // Chỉ gắn 1 listener cho cả khung (event delegation),
   // nên vẽ lại innerHTML không làm mất sự kiện.
-  view.addEventListener("click", async (e) => {
-    const button = e.target.closest("[data-action]");
+  view.addEventListener('click', async (e) => {
+    const button = e.target.closest('[data-action]');
     if (!button) return;
 
     button.disabled = true;
@@ -85,7 +85,7 @@ const bind = (params) => {
       }
       view.innerHTML = renderAlbum(album, tracks); // vẽ lại với dữ liệu mới
     } catch (error) {
-      showToast(error.message, "error");
+      showToast(error.message, 'error');
       button.disabled = false;
     }
   });
@@ -101,4 +101,4 @@ const bind = (params) => {
     });
 };
 
-export default { path: "/album/:id", render, bind };
+export default { path: '/album/:id', render, bind };

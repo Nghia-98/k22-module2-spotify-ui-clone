@@ -3,10 +3,10 @@
 // Sự kiện "error" của ảnh không nổi bọt lên trên, nên phải lắng nghe ở giai đoạn
 // "capture" (tham số true) thì mới bắt được từ document.
 document.addEventListener(
-  "error",
+  'error',
   (e) => {
-    if (e.target.tagName === "IMG") {
-      e.target.classList.add("is-broken");
+    if (e.target.tagName === 'IMG') {
+      e.target.classList.add('is-broken');
     }
   },
   true

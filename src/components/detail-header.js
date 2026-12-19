@@ -1,5 +1,5 @@
-import { escapeHtml } from "../utils/dom";
-import iconPlay from "../assets/icons/play.svg?raw";
+import { escapeHtml } from '../utils/dom';
+import iconPlay from '../assets/icons/play.svg?raw';
 
 // Phần đầu của các trang chi tiết: ảnh, loại, tên, mô tả, dòng thông tin.
 // Tham số:
@@ -7,14 +7,14 @@ import iconPlay from "../assets/icons/play.svg?raw";
 //   meta: đoạn HTML của dòng thông tin (người gọi tự escape chữ bên trong)
 //   round: true thì ảnh bo tròn (dùng cho nghệ sĩ)
 export const renderDetailHeader = ({ image, type, title, description, meta, round }) => {
-  const coverClass = round ? "detail__cover detail__cover--round" : "detail__cover";
+  const coverClass = round ? 'detail__cover detail__cover--round' : 'detail__cover';
   const cover = image
     ? `<img class="${coverClass}" src="${escapeHtml(image)}" alt="" />`
     : `<div class="${coverClass}"></div>`;
 
   // Mô tả là tuỳ chọn: chỉ hiện khi có chữ
-  const text = (description || "").trim();
-  const descriptionHtml = text ? `<p class="detail__description">${escapeHtml(text)}</p>` : "";
+  const text = (description || '').trim();
+  const descriptionHtml = text ? `<p class="detail__description">${escapeHtml(text)}</p>` : '';
 
   return `
     <div class="flex flex-col gap-4 md:flex-row md:items-end md:gap-6">

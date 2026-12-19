@@ -1,79 +1,79 @@
-import { openModal } from "../modal";
-import { showToast } from "../toast";
-import * as authService from "../../services/auth.service";
-import { validateEmail, validatePassword, validateRequired } from "../../utils/validators";
-import { renderField, validateFields, bindFormEvents } from "./form-fields";
+import { openModal } from '../modal';
+import { showToast } from '../toast';
+import * as authService from '../../services/auth.service';
+import { validateEmail, validatePassword, validateRequired } from '../../utils/validators';
+import { renderField, validateFields, bindFormEvents } from './form-fields';
 
 // Danh sách ô nhập. Thêm/bớt ô chỉ cần sửa mảng này.
 const FIELDS = [
   {
-    name: "email",
-    label: "Email address",
-    type: "email",
-    placeholder: "name@domain.com",
+    name: 'email',
+    label: 'Email address',
+    type: 'email',
+    placeholder: 'name@domain.com',
     validate: (value) => validateEmail(value),
   },
   {
-    name: "username",
-    label: "Username",
-    type: "text",
-    placeholder: "Username",
-    validate: (value) => validateRequired(value, "Username"),
+    name: 'username',
+    label: 'Username',
+    type: 'text',
+    placeholder: 'Username',
+    validate: (value) => validateRequired(value, 'Username'),
   },
   {
-    name: "display_name",
-    label: "Display name",
-    type: "text",
-    placeholder: "Display name",
-    validate: (value) => validateRequired(value, "Display name"),
+    name: 'display_name',
+    label: 'Display name',
+    type: 'text',
+    placeholder: 'Display name',
+    validate: (value) => validateRequired(value, 'Display name'),
   },
   {
-    name: "password",
-    label: "Password",
-    type: "password",
-    placeholder: "Password",
+    name: 'password',
+    label: 'Password',
+    type: 'password',
+    placeholder: 'Password',
     validate: (value) => validatePassword(value),
   },
   {
-    name: "bio",
-    label: "Bio (optional)",
-    type: "textarea",
-    placeholder: "Tell us about yourself",
-    validate: () => "",
+    name: 'bio',
+    label: 'Bio (optional)',
+    type: 'textarea',
+    placeholder: 'Tell us about yourself',
+    validate: () => '',
   },
   {
-    name: "country",
-    label: "Country (optional)",
-    type: "text",
-    placeholder: "Country",
-    validate: () => "",
+    name: 'country',
+    label: 'Country (optional)',
+    type: 'text',
+    placeholder: 'Country',
+    validate: () => '',
   },
 ];
 
 // onSuccess(user): hàm được gọi sau khi đăng ký thành công
 export const openRegisterModal = (onSuccess) => {
   const modal = openModal({
-    title: "Sign up to start listening",
+    title: 'Sign up to start listening',
     html: `
       <form id="register-form" novalidate>
         <div class="form__error" hidden></div>
-        ${FIELDS.map((field) => renderField("register", field)).join("")}
+        ${FIELDS.map((field) => renderField('register', field)).join('')}
         <button type="submit" class="btn btn--primary w-full">Sign up</button>
       </form>`,
   });
 
-  const form = modal.el.querySelector("#register-form");
-  const formError = form.querySelector(".form__error");
-  const submitBtn = form.querySelector("button[type=submit]");
+  const form = modal.el.querySelector('#register-form');
+  const formError = form.querySelector('.form__error');
+  const submitBtn = form.querySelector('button[type=submit]');
 
   const setLoading = (isLoading) => {
     submitBtn.disabled = isLoading;
-    submitBtn.textContent = isLoading ? "Signing up..." : "Sign up";
+    submitBtn.textContent = isLoading ? 'Signing up...' : 'Sign up';
   };
 
   bindFormEvents(form);
 
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const data = Object.fromEntries(new FormData(form));
@@ -92,7 +92,7 @@ export const openRegisterModal = (onSuccess) => {
     try {
       const user = await authService.register(data);
       modal.close();
-      showToast("Sign up successful. Welcome!");
+      showToast('Sign up successful. Welcome!');
       onSuccess(user);
     } catch (error) {
       // Hiện lỗi lấy từ API (ví dụ: trùng email)
@@ -102,5 +102,5 @@ export const openRegisterModal = (onSuccess) => {
     }
   });
 
-  form.querySelector("input").focus();
+  form.querySelector('input').focus();
 };

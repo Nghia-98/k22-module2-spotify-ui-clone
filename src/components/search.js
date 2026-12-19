@@ -1,21 +1,21 @@
-import { escapeHtml } from "../utils/dom";
-import { debounce } from "../utils/debounce";
-import * as searchService from "../services/search.service";
-import iconSearch from "../assets/icons/search.svg?raw";
+import { escapeHtml } from '../utils/dom';
+import { debounce } from '../utils/debounce';
+import * as searchService from '../services/search.service';
+import iconSearch from '../assets/icons/search.svg?raw';
 
 // Các nhóm kết quả: key là tên trong response API, path là đường dẫn trang chi tiết
 const GROUPS = [
-  { key: "tracks", title: "Songs", path: "track" },
-  { key: "artists", title: "Artists", path: "artist", subtitle: "Artist", round: true },
-  { key: "albums", title: "Albums", path: "album" },
-  { key: "playlists", title: "Playlists", path: "playlist" },
+  { key: 'tracks', title: 'Songs', path: 'track' },
+  { key: 'artists', title: 'Artists', path: 'artist', subtitle: 'Artist', round: true },
+  { key: 'albums', title: 'Albums', path: 'album' },
+  { key: 'playlists', title: 'Playlists', path: 'playlist' },
 ];
 
 const renderMessage = (text) => `<p class="search__message">${text}</p>`;
 
 // Danh sách từ khoá gợi ý: bấm vào thì điền vào ô tìm kiếm
 const renderTrending = (keywords) => {
-  if (keywords.length === 0) return renderMessage("No suggestions yet.");
+  if (keywords.length === 0) return renderMessage('No suggestions yet.');
 
   const items = keywords
     .map(
@@ -26,18 +26,18 @@ const renderTrending = (keywords) => {
         <span class="search__title">${escapeHtml(keyword)}</span>
       </button>`
     )
-    .join("");
+    .join('');
 
   return `<p class="search__heading">Trending searches</p>${items}`;
 };
 
 // Một dòng kết quả: ảnh + tên + mô tả, bấm vào thì sang trang chi tiết
 const renderResultItem = (item, group) => {
-  const imageClass = group.round ? "search__image search__image--round" : "search__image";
+  const imageClass = group.round ? 'search__image search__image--round' : 'search__image';
   const image = item.image_url
     ? `<img class="${imageClass}" src="${escapeHtml(item.image_url)}" alt="" />`
     : `<div class="${imageClass}"></div>`;
-  const subtitle = group.subtitle || item.subtitle || "";
+  const subtitle = group.subtitle || item.subtitle || '';
 
   return `
     <a class="search__item flex w-full items-center gap-3"
@@ -51,17 +51,17 @@ const renderResultItem = (item, group) => {
 };
 
 const renderResults = (results, keyword) => {
-  let html = "";
+  let html = '';
 
   GROUPS.forEach((group) => {
     const items = results[group.key] || [];
     if (items.length === 0) return; // nhóm không có kết quả thì bỏ qua
 
     html += `<p class="search__heading">${group.title}</p>`;
-    html += items.map((item) => renderResultItem(item, group)).join("");
+    html += items.map((item) => renderResultItem(item, group)).join('');
   });
 
-  if (html === "") {
+  if (html === '') {
     return renderMessage(`No results found for "${escapeHtml(keyword)}"`);
   }
   return html;
@@ -77,8 +77,8 @@ export const mountSearch = (root) => {
     </label>
     <div class="search__panel" hidden></div>`;
 
-  const input = root.querySelector(".search__input");
-  const panel = root.querySelector(".search__panel");
+  const input = root.querySelector('.search__input');
+  const panel = root.querySelector('.search__panel');
 
   let trending = null; // danh sách gợi ý, tải 1 lần ở lần focus đầu tiên
 
@@ -94,7 +94,7 @@ export const mountSearch = (root) => {
   // Hiện danh sách gợi ý (lúc ô tìm kiếm đang trống)
   const showTrending = async () => {
     if (trending === null) {
-      openPanel(renderMessage("Loading..."));
+      openPanel(renderMessage('Loading...'));
       try {
         trending = await searchService.getTrendingSearches();
       } catch (error) {
@@ -103,7 +103,7 @@ export const mountSearch = (root) => {
       }
     }
     // Trong lúc chờ API, người dùng có thể đã gõ chữ: lúc đó không hiện gợi ý nữa
-    if (input.value.trim() !== "") return;
+    if (input.value.trim() !== '') return;
     openPanel(renderTrending(trending));
   };
 
@@ -127,25 +127,25 @@ export const mountSearch = (root) => {
   const handleInput = () => {
     const keyword = input.value.trim();
 
-    if (keyword === "") {
+    if (keyword === '') {
       showTrending();
       return;
     }
     debouncedSearch(keyword);
   };
 
-  input.addEventListener("input", handleInput);
+  input.addEventListener('input', handleInput);
 
   // Bấm vào ô tìm kiếm trống thì hiện danh sách gợi ý
-  input.addEventListener("focus", () => {
-    if (input.value.trim() === "") {
+  input.addEventListener('focus', () => {
+    if (input.value.trim() === '') {
       showTrending();
     }
   });
 
-  panel.addEventListener("click", (e) => {
+  panel.addEventListener('click', (e) => {
     // Bấm vào một từ khoá gợi ý: điền vào ô và tìm ngay
-    const keywordBtn = e.target.closest("[data-keyword]");
+    const keywordBtn = e.target.closest('[data-keyword]');
     if (keywordBtn) {
       const keyword = keywordBtn.dataset.keyword;
       input.value = keyword;
@@ -155,14 +155,14 @@ export const mountSearch = (root) => {
     }
 
     // Bấm vào một kết quả: đóng danh sách (router lo việc chuyển trang)
-    if (e.target.closest("a")) {
+    if (e.target.closest('a')) {
       closePanel();
       input.blur();
     }
   });
 
   // Bấm ra ngoài ô tìm kiếm thì đóng danh sách
-  document.addEventListener("click", (e) => {
+  document.addEventListener('click', (e) => {
     if (!root.contains(e.target)) closePanel();
   });
 };

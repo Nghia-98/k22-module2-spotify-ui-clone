@@ -1,9 +1,9 @@
-import { getAccessToken, getRefreshToken, saveSession } from "./session";
+import { getAccessToken, getRefreshToken, saveSession } from './session';
 
-export const BASE_URL = "https://spotify.f8team.dev/api";
+export const BASE_URL = 'https://spotify.f8team.dev/api';
 
 const ENDPOINTS = {
-  refreshToken: "/auth/refresh-token",
+  refreshToken: '/auth/refresh-token',
 };
 
 // Gửi 1 request, trả về response gốc (chưa đọc body).
@@ -11,7 +11,7 @@ const send = (path, options) => {
   const headers = {};
 
   if (options.body) {
-    headers["Content-Type"] = "application/json";
+    headers['Content-Type'] = 'application/json';
   }
 
   const token = getAccessToken();
@@ -20,7 +20,7 @@ const send = (path, options) => {
   }
 
   return fetch(BASE_URL + path, {
-    method: options.method || "GET",
+    method: options.method || 'GET',
     headers: headers,
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
@@ -35,7 +35,7 @@ const refreshAccessToken = async () => {
   if (!refreshToken) return false;
 
   const res = await fetch(BASE_URL + ENDPOINTS.refreshToken, {
-    method: "POST",
+    method: 'POST',
     headers: { Authorization: `Bearer ${refreshToken}` },
   });
   if (!res.ok) return false;
@@ -67,7 +67,7 @@ export const request = async (path, options = {}) => {
 
   if (!res.ok) {
     // Lỗi từ API có dạng { error: { code, message, details } }
-    const message = (data.error && data.error.message) || data.message || "Something went wrong";
+    const message = (data.error && data.error.message) || data.message || 'Something went wrong';
     const error = new Error(message);
     error.status = res.status;
     throw error;
