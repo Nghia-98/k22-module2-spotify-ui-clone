@@ -98,7 +98,7 @@ const bind = (params) => {
     try {
       const playlists = await playlistService.getMyPlaylists();
       // Bỏ playlist hệ thống "Liked Songs", vì đã có nút "Save to Your Liked Songs"
-      state.playlists = playlists.filter((playlist) => playlist.name !== 'Liked Songs');
+      state.playlists = playlists.filter((playlist) => !playlistService.isLikedSongs(playlist));
       draw();
     } catch (error) {
       showToast(error.message, 'error');

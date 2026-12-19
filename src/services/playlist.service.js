@@ -53,6 +53,12 @@ export const unfollowPlaylist = async (id) => {
   return await request(ENDPOINTS.follow(id), { method: 'DELETE', auth: true });
 };
 
+// "Liked Songs" là playlist hệ thống có sẵn của mỗi tài khoản (không có cờ riêng để nhận biết,
+// nên nhận biết bằng tên). Bài hát của nó lấy từ API liked tracks, không phải từ /playlists/:id/tracks.
+export const isLikedSongs = (playlist) => {
+  return playlist.name === 'Liked Songs';
+};
+
 // Danh sách playlist của chính mình (dùng cho menu "Add to Playlist")
 export const getMyPlaylists = async () => {
   const data = await request(ENDPOINTS.mine, { auth: true });

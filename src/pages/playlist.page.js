@@ -8,6 +8,7 @@ import { refreshSidebar } from '../components/sidebar';
 import { openEditPlaylistModal } from '../components/edit-playlist.modal';
 import * as session from '../services/session';
 import * as playlistService from '../services/playlist.service';
+import * as trackService from '../services/track.service';
 
 // Đổi 1 bài hát trong response của API thành dạng mà track-list cần
 const toTrackRow = (track) => {
@@ -23,11 +24,32 @@ const toTrackRow = (track) => {
   };
 };
 
+// Bài hát từ API liked tracks (/me/tracks/liked) dùng tên trường khác playlist tracks
+const toLikedTrackRow = (track) => {
+  return {
+    id: track.id,
+    title: track.title,
+    image: track.image_url,
+    artistId: track.artist_id,
+    artistName: track.artist_name,
+    albumId: track.album_id,
+    albumTitle: track.album_title,
+    duration: track.duration,
+  };
+};
+
+// "Liked Songs" của mình: playlist hệ thống nên không có nút nào (không xoá, không đổi tên, ảnh)
+const isMyLikedSongs = (playlist) => {
+  return Boolean(playlist.is_owner) && playlistService.isLikedSongs(playlist);
+};
+
 // Các nút bên cạnh nút Play. Chỉ hiện khi đã đăng nhập (các API này cần token).
+//   - Liked Songs: không có nút
 //   - Playlist của mình: Make public / Make private, Delete
 //   - Playlist của người khác: Save to Your Library / Remove from Your Library
 const renderButtons = (playlist) => {
   if (session.getAccessToken() === null) return '';
+  if (isMyLikedSongs(playlist)) return '';
 
   if (playlist.is_owner) {
     const toggleText = playlist.is_public ? 'Make private' : 'Make public';
@@ -40,17 +62,19 @@ const renderButtons = (playlist) => {
   return `<button class="btn btn--outline" type="button" data-action="toggle-follow">${followText}</button>`;
 };
 
-const renderPlaylist = (playlist, tracks) => {
+// rows: các bài hát đã đổi về dạng track-list cần
+const renderPlaylist = (playlist, rows) => {
   const songs = playlist.total_tracks === 1 ? '1 song' : `${playlist.total_tracks} songs`;
   const owner = playlist.user_display_name || playlist.user_username;
 
   const trackListHtml =
-    tracks.length > 0
-      ? renderTrackList(tracks.map((track) => toTrackRow(track)))
+    rows.length > 0
+      ? renderTrackList(rows)
       : `<p class="section__message">This playlist is empty.</p>`;
 
   // Playlist của chính mình (và đã đăng nhập): bấm ảnh để đổi ảnh, bấm tên để sửa
-  const isOwner = Boolean(playlist.is_owner) && session.getAccessToken() !== null;
+  const isOwner =
+    Boolean(playlist.is_owner) && !isMyLikedSongs(playlist) && session.getAccessToken() !== null;
 
   return `
     ${renderDetailHeader({
@@ -77,7 +101,7 @@ const bind = (params) => {
   const view = document.querySelector('#playlist-view');
 
   let playlist = null;
-  let tracks = [];
+  let rows = [];
 
   // Thực hiện việc của một nút. Sau khi API thành công thì cập nhật dữ liệu đang giữ.
   const handleAction = async (action) => {
@@ -108,7 +132,7 @@ const bind = (params) => {
     playlist.description = updated.description;
     playlist.image_url = updated.image_url;
     playlist.is_public = updated.is_public;
-    view.innerHTML = renderPlaylist(playlist, tracks);
+    view.innerHTML = renderPlaylist(playlist, rows);
     refreshSidebar(); // tên hoặc ảnh thay đổi nên danh sách bên Sidebar cũng phải đổi
   };
 
@@ -131,7 +155,7 @@ const bind = (params) => {
     button.disabled = true;
     try {
       await handleAction(button.dataset.action);
-      view.innerHTML = renderPlaylist(playlist, tracks); // vẽ lại với dữ liệu mới
+      view.innerHTML = renderPlaylist(playlist, rows); // vẽ lại với dữ liệu mới
     } catch (error) {
       showToast(error.message, 'error');
       button.disabled = false;
@@ -162,10 +186,19 @@ const bind = (params) => {
     playlistService.getPlaylist(params.id),
     playlistService.getPlaylistTracks(params.id),
   ])
-    .then((results) => {
+    .then(async (results) => {
       playlist = results[0];
-      tracks = results[1];
-      view.innerHTML = renderPlaylist(playlist, tracks);
+      rows = results[1].map((track) => toTrackRow(track));
+
+      // Liked Songs: bài hát lấy từ API liked tracks. Số bài và thời lượng tính lại từ danh sách này
+      if (isMyLikedSongs(playlist) && session.getAccessToken() !== null) {
+        const likedTracks = await trackService.getLikedTracks();
+        rows = likedTracks.map((track) => toLikedTrackRow(track));
+        playlist.total_tracks = rows.length;
+        playlist.total_duration = rows.reduce((total, row) => total + row.duration, 0);
+      }
+
+      view.innerHTML = renderPlaylist(playlist, rows);
     })
     .catch((error) => {
       view.innerHTML = `<p class="section__message">${escapeHtml(error.message)}</p>`;

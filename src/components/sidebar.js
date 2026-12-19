@@ -419,6 +419,9 @@ export const mountSidebar = (root) => {
     const item = state.items.find((entry) => `${entry.type}:${entry.id}` === link.dataset.key);
     if (!item) return;
 
+    // "Liked Songs" là playlist hệ thống, không xoá được nên không có menu
+    if (item.type === 'playlist' && item.isMine && playlistService.isLikedSongs(item)) return;
+
     e.preventDefault(); // không hiện menu mặc định của trình duyệt
     openContextMenu(item, e.clientX, e.clientY);
   });
