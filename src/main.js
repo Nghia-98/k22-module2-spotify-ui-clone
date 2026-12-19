@@ -6,11 +6,12 @@ import homePage from './pages/home.page';
 import playlistPage from './pages/playlist.page';
 import albumPage from './pages/album.page';
 import artistPage from './pages/artist.page';
+import trackPage from './pages/track.page';
 import notFoundPage from './pages/not-found.page';
 
 mountHeader(document.querySelector('#header'));
 
 // Danh sách trang. Các trang chi tiết (playlist, artist, album, track) sẽ thêm vào đây.
-const routes = [homePage, playlistPage, albumPage, artistPage];
+const routes = [homePage, playlistPage, albumPage, artistPage, trackPage];
 
 startRouter(document.querySelector('#main-view'), routes, notFoundPage);

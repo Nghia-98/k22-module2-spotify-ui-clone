@@ -256,6 +256,7 @@
   text-decoration: underline;
 }
 .detail__actions {
+  position: relative; /* làm mốc cho menu "..." trên mobile */
   margin: 24px 0;
 }
 
@@ -280,6 +281,105 @@
 .play-btn svg {
   width: 28px;
   height: 28px;
+}
+
+/* ===== Nút "..." và menu thả xuống ===== */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  color: var(--color-sub);
+}
+.icon-btn:hover {
+  color: #fff;
+}
+.icon-btn svg {
+  width: 32px;
+  height: 32px;
+}
+.menu-anchor {
+  position: static; /* mobile: menu lấy hàng nút (.detail__actions) làm mốc */
+}
+/* Mobile: menu rộng bằng cả hàng nút nên không bao giờ bị cắt.
+   Từ md: menu lấy nút "..." làm mốc, rộng vừa nội dung. */
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  padding: 4px;
+  border-radius: var(--radius-card);
+  background: var(--color-elevated);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 50%);
+}
+@media (min-width: 768px) {
+  .menu-anchor {
+    position: relative;
+  }
+  .menu {
+    right: auto;
+    width: max-content;
+    max-width: 280px;
+  }
+}
+.menu__item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 4px;
+  text-align: left;
+  font-size: 14px;
+  color: inherit;
+}
+.menu__item:hover {
+  background: var(--color-elevated-hover);
+}
+
+/* Dòng "Add to Playlist": chữ bên trái, mũi tên bên phải */
+.menu__item--parent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menu__item--parent svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.menu__message {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--color-sub);
+}
+/* Menu cấp 2: mobile nằm ngay bên dưới dòng "Add to Playlist" (thụt vào một chút) */
+.menu__group {
+  position: relative;
+}
+.menu__sub {
+  padding-left: 12px;
+  overflow-wrap: anywhere; /* tên playlist dài thì xuống dòng */
+}
+/* Từ md: menu cấp 2 hiện bên phải menu cấp 1 như Spotify */
+@media (min-width: 768px) {
+  .menu__sub {
+    position: absolute;
+    top: -4px;
+    left: calc(100% + 4px);
+    width: max-content;
+    min-width: 180px;
+    max-width: 260px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 4px;
+    border-radius: var(--radius-card);
+    background: var(--color-elevated);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 50%);
+  }
 }
 
 /* ===== Danh sách bài hát ===== */

@@ -4,6 +4,7 @@ const ENDPOINTS = {
   detail: (id) => `/playlists/${id}`,
   tracks: (id) => `/playlists/${id}/tracks`,
   follow: (id) => `/playlists/${id}/follow`,
+  mine: '/me/playlists',
 };
 
 // auth: true để gửi kèm token (nếu đã đăng nhập).
@@ -41,4 +42,20 @@ export const followPlaylist = async (id) => {
 
 export const unfollowPlaylist = async (id) => {
   return await request(ENDPOINTS.follow(id), { method: 'DELETE', auth: true });
+};
+
+// Danh sách playlist của chính mình (dùng cho menu "Add to Playlist")
+export const getMyPlaylists = async () => {
+  const data = await request(ENDPOINTS.mine, { auth: true });
+  return data.playlists;
+};
+
+// Thêm 1 bài hát vào playlist. Nếu bài đã có trong playlist, API trả lỗi 409
+// với message "Track already exists in playlist".
+export const addTrackToPlaylist = async (playlistId, trackId) => {
+  return await request(ENDPOINTS.tracks(playlistId), {
+    method: 'POST',
+    body: { track_id: trackId },
+    auth: true,
+  });
 };
