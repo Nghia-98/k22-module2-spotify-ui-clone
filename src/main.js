@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import "./utils/image-fallback"; // ảnh lỗi thì ẩn icon ảnh hỏng
 import { mountHeader } from "./components/header";
 import { startRouter } from "./router";
 import homePage from "./pages/home.page";

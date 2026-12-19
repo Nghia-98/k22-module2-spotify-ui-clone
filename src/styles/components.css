@@ -43,6 +43,143 @@
   color: #fff;
 }
 
+/* ===== Header: nút Home ===== */
+.home-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: var(--color-surface-hover);
+  color: #fff;
+  transition: transform 0.1s, background 0.2s;
+}
+.home-btn:hover {
+  background: var(--color-elevated);
+  transform: scale(1.04);
+}
+@media (min-width: 768px) {
+  .home-btn {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* ===== Header: ô tìm kiếm ===== */
+.search {
+  position: relative;
+  flex: 1; /* chiếm phần còn lại cạnh nút Home */
+  min-width: 0; /* cho phép co lại trên màn hình nhỏ */
+  max-width: 480px;
+}
+.search__field {
+  height: 40px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: var(--color-surface-hover);
+  color: var(--color-sub);
+  cursor: text;
+  transition: background 0.2s, border-color 0.2s;
+}
+.search__field:hover {
+  background: var(--color-elevated);
+}
+.search__field:focus-within {
+  border-color: #fff;
+  color: #fff;
+}
+@media (min-width: 768px) {
+  .search__field {
+    height: 48px;
+  }
+}
+.search__icon {
+  display: flex;
+  flex-shrink: 0;
+}
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  color: #fff;
+  outline: none;
+}
+.search__input::placeholder {
+  color: var(--color-sub);
+}
+
+/* Danh sách gợi ý / kết quả hiện bên dưới ô tìm kiếm */
+.search__panel {
+  position: fixed; /* mobile: trải gần hết chiều ngang màn hình, nằm ngay dưới header */
+  top: 80px;
+  right: 8px;
+  left: 8px;
+  z-index: 20;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: var(--radius-card);
+  background: var(--color-elevated);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 50%);
+}
+@media (min-width: 768px) {
+  .search__panel {
+    position: absolute; /* màn hình lớn: rộng bằng ô tìm kiếm */
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+  }
+}
+.search__heading {
+  padding: 8px 8px 4px;
+  font-weight: 700;
+}
+.search__message {
+  padding: 16px 8px;
+  color: var(--color-sub);
+}
+.search__item {
+  padding: 8px;
+  border-radius: 4px;
+  text-align: left;
+  color: inherit;
+}
+.search__item:hover {
+  background: var(--color-elevated-hover);
+}
+.search__item .search__icon {
+  color: var(--color-sub);
+}
+.search__item .search__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.search__image {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--color-surface-hover);
+  object-fit: cover;
+}
+.search__image--round {
+  border-radius: 9999px;
+}
+.search__title,
+.search__subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search__subtitle {
+  font-size: 14px;
+  color: var(--color-sub);
+}
+
 /* ===== Avatar (tròn, hiện chữ cái đầu hoặc ảnh) ===== */
 /* Khung nền bo góc dùng cho sidebar và vùng nội dung chính */
 .panel {
@@ -100,6 +237,7 @@
   aspect-ratio: 1 / 1;
   margin-bottom: 12px;
   border-radius: 4px;
+  background: var(--color-elevated);
   object-fit: cover;
 }
 .card__image--round {
@@ -374,4 +512,9 @@
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Ảnh tải lỗi (link hỏng): ẩn icon ảnh hỏng, chỉ còn nền xám của ô ảnh */
+img.is-broken {
+  opacity: 0;
 }

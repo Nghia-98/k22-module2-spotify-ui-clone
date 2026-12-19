@@ -1,21 +1,5 @@
 import { escapeHtml } from "../utils/dom";
 
-// Dữ liệu trên server có link ảnh hỏng. Ảnh nào tải lỗi thì thay bằng ô xám.
-// Sự kiện "error" của ảnh không nổi bọt lên trên, nên phải lắng nghe ở giai đoạn
-// "capture" (tham số true) thì mới bắt được từ document.
-document.addEventListener(
-  "error",
-  (e) => {
-    const img = e.target;
-    if (img.tagName !== "IMG" || !img.classList.contains("card__image")) return;
-
-    const placeholder = document.createElement("div");
-    placeholder.className = img.className + " card__image--empty";
-    img.replaceWith(placeholder);
-  },
-  true
-);
-
 // Thẻ hiển thị 1 bài hát / nghệ sĩ / album / playlist.
 // card = { href, image, title, subtitle, round }
 //   round: true thì ảnh bo tròn (dùng cho nghệ sĩ)
@@ -45,6 +29,6 @@ export const renderCardGrid = (cards, collapsed) => {
 
   return `
     <div class="grid grid-cols-2 ${rowClass} lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
-      ${cards.map(renderCard).join("")}
+      ${cards.map((card) => renderCard(card)).join("")}
     </div>`;
 };

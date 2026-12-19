@@ -99,7 +99,7 @@ const bindSection = (section) => {
 
   // Vẽ lại danh sách và cập nhật 2 nút theo trạng thái hiện tại
   const draw = () => {
-    box.innerHTML = renderCardGrid(items.map(section.toCard), !expanded);
+    box.innerHTML = renderCardGrid(items.map((item) => section.toCard(item)), !expanded);
     toggleBtn.hidden = false;
     toggleBtn.textContent = expanded ? "Show less" : "Show all";
     if (moreBtn) moreBtn.hidden = !(expanded && hasMore);
@@ -149,7 +149,7 @@ const bindSection = (section) => {
 
 // Mỗi mục tải riêng, một mục lỗi không làm hỏng các mục còn lại.
 const bind = () => {
-  SECTIONS.forEach(bindSection);
+  SECTIONS.forEach((section) => bindSection(section));
 };
 
 export default { path: "/", render, bind };

@@ -1,10 +1,11 @@
 import { escapeHtml } from "../utils/dom";
 import { openRegisterModal } from "./auth/register.modal";
 import { openLoginModal } from "./auth/login.modal";
-import { showToast } from "./toast";
 import { navigate } from "../router";
+import { mountSearch } from "./search";
 import { fetchCurrentUser } from "../services/auth.service";
 import { getAccessToken, clearSession } from "../services/session";
+import iconHome from "../assets/icons/home.svg?raw";
 import logoUrl from "../assets/logo.png"; // import ảnh: Vite trả về đường dẫn tới file
 
 // Logo có màu nên dùng thẻ <img> (khác icon dùng currentColor)
@@ -42,19 +43,30 @@ export const mountHeader = (root) => {
   // Trong lúc chờ không hiện nút Sign up / Log in để tránh nhấp nháy.
   let isLoading = getAccessToken() !== null;
 
-  const render = () => {
-    let actions = "";
-    if (currentUser) {
-      actions = renderUser(currentUser, menuOpen);
-    } else if (!isLoading) {
-      actions = guestActions;
-    }
+  // Khung header chỉ vẽ MỘT LẦN. Khi đăng nhập/đăng xuất chỉ vẽ lại phần nút bên phải,
+  // để ô tìm kiếm không bị mất chữ đang gõ.
+  root.innerHTML = `
+    <div class="flex h-full items-center gap-2 px-2">
+      <a class="hidden shrink-0 md:block" href="/" aria-label="Spotify">${LOGO}</a>
+      <div class="flex min-w-0 flex-1 items-center gap-2 md:justify-center">
+        <a class="home-btn" href="/" aria-label="Home">${iconHome}</a>
+        <div class="search" id="header-search"></div>
+      </div>
+      <!-- min-w giữ độ rộng không đổi dù đang chờ / hiện avatar / hiện nút, để Home và Search không bị nhảy -->
+      <div class="flex min-w-48 shrink-0 items-center justify-end gap-2 md:min-w-60" id="header-actions"></div>
+    </div>`;
 
-    root.innerHTML = `
-      <div class="flex h-full items-center justify-between px-2">
-        <a href="/" aria-label="Spotify">${LOGO}</a>
-        <div class="flex items-center gap-2">${actions}</div>
-      </div>`;
+  const actionsBox = root.querySelector("#header-actions");
+  mountSearch(root.querySelector("#header-search"));
+
+  const render = () => {
+    if (currentUser) {
+      actionsBox.innerHTML = renderUser(currentUser, menuOpen);
+    } else if (isLoading) {
+      actionsBox.innerHTML = "";
+    } else {
+      actionsBox.innerHTML = guestActions;
+    }
   };
 
   // Modal gọi hàm này sau khi đăng ký / đăng nhập thành công
@@ -69,7 +81,6 @@ export const mountHeader = (root) => {
     menuOpen = false;
     render();
     navigate("/"); // quay về trang chủ
-    showToast("You have been logged out");
   };
 
   // Chỉ gắn 1 listener cho cả header (event delegation),
