@@ -300,6 +300,15 @@
   width: 32px;
   height: 32px;
 }
+/* Nút icon nhỏ (dùng trong Sidebar) */
+.icon-btn--sm {
+  width: 32px;
+  height: 32px;
+}
+.icon-btn--sm svg {
+  width: 20px;
+  height: 20px;
+}
 .menu-anchor {
   position: static; /* mobile: menu lấy hàng nút (.detail__actions) làm mốc */
 }
@@ -337,6 +346,21 @@
 }
 .menu__item:hover {
   background: var(--color-elevated-hover);
+}
+
+/* Menu thả xuống canh theo mép phải của nút (dùng trong Sidebar) */
+.menu--right {
+  right: 0;
+  left: auto;
+}
+/* Menu chuột phải: đặt theo toạ độ con trỏ (JS gán left/top) */
+.menu--context {
+  position: fixed;
+  right: auto;
+  z-index: 50;
+  width: max-content;
+  min-width: 200px;
+  max-width: none;
 }
 
 /* Dòng "Add to Playlist": chữ bên trái, mũi tên bên phải */
@@ -380,6 +404,105 @@
     background: var(--color-elevated);
     box-shadow: 0 8px 24px rgb(0 0 0 / 50%);
   }
+}
+
+/* ===== Sidebar: Your Library ===== */
+.library__title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.library__message {
+  padding: 8px; /* cộng với lề 8px của danh sách = thẳng hàng với tiêu đề "Your Library" */
+  font-size: 14px;
+  color: var(--color-sub);
+}
+/* Nút lọc Playlists / Artists / Albums */
+.chip {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--color-elevated);
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.chip:hover {
+  background: var(--color-elevated-hover);
+}
+.chip--active,
+.chip--active:hover {
+  background: #fff;
+  color: var(--color-text-dark);
+}
+/* Ô tìm kiếm trong thư viện */
+.library__search {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--color-elevated);
+  font-size: 14px;
+  color: #fff;
+  outline: none;
+}
+.library__search::placeholder {
+  color: var(--color-sub);
+}
+/* Nút sắp xếp */
+.library__sort {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--color-sub);
+}
+.library__sort:hover {
+  color: #fff;
+}
+.library__sort svg {
+  width: 16px;
+  height: 16px;
+}
+/* Một item trong thư viện */
+.lib-item {
+  padding: 8px;
+  border-radius: 4px;
+}
+.lib-item:hover {
+  background: var(--color-surface-hover);
+}
+.lib-item--compact-list {
+  padding: 6px 8px;
+}
+.lib-item--compact-grid,
+.lib-item--default-grid {
+  padding: 4px;
+}
+.lib-item__image {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--color-elevated);
+}
+.lib-item__image--round {
+  border-radius: 9999px;
+}
+/* Dạng lưới: ảnh vuông, rộng bằng ô */
+.lib-item--compact-grid .lib-item__image,
+.lib-item--default-grid .lib-item__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+.lib-item__name {
+  font-size: 16px;
+  color: #fff;
+}
+.lib-item--compact-list .lib-item__name {
+  font-size: 14px;
+}
+.lib-item__sub {
+  font-size: 14px;
+  color: var(--color-sub);
 }
 
 /* ===== Danh sách bài hát ===== */

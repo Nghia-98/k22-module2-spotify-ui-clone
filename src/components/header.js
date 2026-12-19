@@ -3,6 +3,7 @@ import { openRegisterModal } from './auth/register.modal';
 import { openLoginModal } from './auth/login.modal';
 import { navigate } from '../router';
 import { mountSearch } from './search';
+import { refreshSidebar } from './sidebar';
 import * as authService from '../services/auth.service';
 import * as session from '../services/session';
 import iconHome from '../assets/icons/home.svg?raw';
@@ -47,7 +48,7 @@ export const mountHeader = (root) => {
   // để ô tìm kiếm không bị mất chữ đang gõ.
   root.innerHTML = `
     <div class="flex h-full items-center gap-2 px-2">
-      <a class="hidden shrink-0 md:block" href="/" aria-label="Spotify">${LOGO}</a>
+      <a class="hidden shrink-0 md:ml-3 md:block" href="/" aria-label="Spotify">${LOGO}</a>
       <div class="flex min-w-0 flex-1 items-center gap-2 md:justify-center">
         <a class="home-btn" href="/" aria-label="Home">${iconHome}</a>
         <div class="search" id="header-search"></div>
@@ -73,6 +74,7 @@ export const mountHeader = (root) => {
   const handleAuthSuccess = (user) => {
     currentUser = user;
     render();
+    refreshSidebar(); // đăng nhập xong thì hiện thư viện của người dùng
     navigate(location.pathname); // tải lại trang đang xem, vì nội dung có thể khác khi đã đăng nhập
   };
 
@@ -81,6 +83,7 @@ export const mountHeader = (root) => {
     currentUser = null;
     menuOpen = false;
     render();
+    refreshSidebar(); // đăng xuất thì xoá thư viện khỏi Sidebar
     navigate('/'); // quay về trang chủ
   };
 
@@ -122,7 +125,10 @@ export const mountHeader = (root) => {
       })
       .catch((error) => {
         // 401 = token hết hạn hẳn (refresh cũng thất bại) thì xoá token
-        if (error.status === 401) session.clearSession();
+        if (error.status === 401) {
+          session.clearSession();
+          refreshSidebar();
+        }
       })
       .then(() => {
         isLoading = false;

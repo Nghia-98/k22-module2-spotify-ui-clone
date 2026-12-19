@@ -4,6 +4,7 @@ import { renderTrackList } from '../components/track-list';
 import { renderDetailHeader, renderDetailActions } from '../components/detail-header';
 import { showToast } from '../components/toast';
 import { navigate } from '../router';
+import { refreshSidebar } from '../components/sidebar';
 import * as session from '../services/session';
 import * as playlistService from '../services/playlist.service';
 
@@ -87,8 +88,10 @@ const bind = (params) => {
         ? await playlistService.unfollowPlaylist(playlist.id)
         : await playlistService.followPlaylist(playlist.id);
       playlist.is_following = result.is_following;
+      refreshSidebar(); // thư viện thay đổi
     } else if (action === 'delete') {
       await playlistService.deletePlaylist(playlist.id);
+      refreshSidebar(); // playlist đã bị xoá
       navigate('/'); // playlist đã bị xoá nên về trang chủ
     }
   };

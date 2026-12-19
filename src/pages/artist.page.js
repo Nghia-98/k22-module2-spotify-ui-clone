@@ -3,6 +3,7 @@ import { renderTrackList } from '../components/track-list';
 import { renderCardGrid } from '../components/card';
 import { renderDetailHeader, renderDetailActions } from '../components/detail-header';
 import { showToast } from '../components/toast';
+import { refreshSidebar } from '../components/sidebar';
 import * as session from '../services/session';
 import * as artistService from '../services/artist.service';
 
@@ -109,6 +110,7 @@ const bind = (params) => {
         await artistService.followArtist(artist.id);
         artist.is_following = true;
       }
+      refreshSidebar(); // thư viện thay đổi
       view.innerHTML = renderArtist(artist, albums, tracks); // vẽ lại với dữ liệu mới
     } catch (error) {
       showToast(error.message, 'error');

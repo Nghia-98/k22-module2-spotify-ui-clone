@@ -3,6 +3,7 @@ import { formatTotalTime } from '../utils/format';
 import { renderTrackList } from '../components/track-list';
 import { renderDetailHeader, renderDetailActions } from '../components/detail-header';
 import { showToast } from '../components/toast';
+import { refreshSidebar } from '../components/sidebar';
 import * as session from '../services/session';
 import * as albumService from '../services/album.service';
 
@@ -84,6 +85,7 @@ const bind = (params) => {
         await albumService.likeAlbum(album.id);
         album.is_liked = true;
       }
+      refreshSidebar(); // thư viện thay đổi
       view.innerHTML = renderAlbum(album, tracks); // vẽ lại với dữ liệu mới
     } catch (error) {
       showToast(error.message, 'error');
