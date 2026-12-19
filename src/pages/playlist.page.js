@@ -4,15 +4,8 @@ import { renderTrackList } from "../components/track-list";
 import { renderDetailHeader, renderDetailActions } from "../components/detail-header";
 import { showToast } from "../components/toast";
 import { navigate } from "../router";
-import { getAccessToken } from "../services/session";
-import {
-  getPlaylist,
-  getPlaylistTracks,
-  updatePlaylist,
-  deletePlaylist,
-  followPlaylist,
-  unfollowPlaylist,
-} from "../services/playlist.service";
+import * as session from "../services/session";
+import * as playlistService from "../services/playlist.service";
 
 // Đổi 1 bài hát trong response của API thành dạng mà track-list cần
 const toTrackRow = (track) => {
@@ -32,7 +25,7 @@ const toTrackRow = (track) => {
 //   - Playlist của mình: Make public / Make private, Delete
 //   - Playlist của người khác: Save to Your Library / Remove from Your Library
 const renderButtons = (playlist) => {
-  if (getAccessToken() === null) return "";
+  if (session.getAccessToken() === null) return "";
 
   if (playlist.is_owner) {
     const toggleText = playlist.is_public ? "Make private" : "Make public";
@@ -82,7 +75,7 @@ const bind = (params) => {
   const handleAction = async (action) => {
     if (action === "toggle-public") {
       // API cần đủ name, description, is_public
-      const updated = await updatePlaylist(playlist.id, {
+      const updated = await playlistService.updatePlaylist(playlist.id, {
         name: playlist.name,
         description: playlist.description || "",
         is_public: !playlist.is_public,
@@ -90,11 +83,11 @@ const bind = (params) => {
       playlist.is_public = updated.is_public;
     } else if (action === "toggle-follow") {
       const result = playlist.is_following
-        ? await unfollowPlaylist(playlist.id)
-        : await followPlaylist(playlist.id);
+        ? await playlistService.unfollowPlaylist(playlist.id)
+        : await playlistService.followPlaylist(playlist.id);
       playlist.is_following = result.is_following;
     } else if (action === "delete") {
-      await deletePlaylist(playlist.id);
+      await playlistService.deletePlaylist(playlist.id);
       navigate("/"); // playlist đã bị xoá nên về trang chủ
     }
   };
@@ -116,7 +109,7 @@ const bind = (params) => {
   });
 
   // Gọi 2 API cùng lúc cho nhanh
-  Promise.all([getPlaylist(params.id), getPlaylistTracks(params.id)])
+  Promise.all([playlistService.getPlaylist(params.id), playlistService.getPlaylistTracks(params.id)])
     .then((results) => {
       playlist = results[0];
       tracks = results[1];

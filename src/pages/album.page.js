@@ -3,8 +3,8 @@ import { formatTotalTime } from "../utils/format";
 import { renderTrackList } from "../components/track-list";
 import { renderDetailHeader, renderDetailActions } from "../components/detail-header";
 import { showToast } from "../components/toast";
-import { getAccessToken } from "../services/session";
-import { getAlbum, getAlbumTracks, likeAlbum, unlikeAlbum } from "../services/album.service";
+import * as session from "../services/session";
+import * as albumService from "../services/album.service";
 
 // Đổi 1 bài hát trong response của API thành dạng mà track-list cần.
 // Bài hát của album không có tên album, nên lấy từ chính album.
@@ -23,7 +23,7 @@ const toTrackRow = (track, album) => {
 
 // Nút Save / Remove to Your Library. Chỉ hiện khi đã đăng nhập (API cần token).
 const renderButtons = (album) => {
-  if (getAccessToken() === null) return "";
+  if (session.getAccessToken() === null) return "";
 
   const text = album.is_liked ? "Remove from Your Library" : "Save to Your Library";
   return `<button class="btn btn--outline" type="button" data-action="toggle-like">${text}</button>`;
@@ -77,10 +77,10 @@ const bind = (params) => {
     button.disabled = true;
     try {
       if (album.is_liked) {
-        await unlikeAlbum(album.id);
+        await albumService.unlikeAlbum(album.id);
         album.is_liked = false;
       } else {
-        await likeAlbum(album.id);
+        await albumService.likeAlbum(album.id);
         album.is_liked = true;
       }
       view.innerHTML = renderAlbum(album, tracks); // vẽ lại với dữ liệu mới
@@ -90,7 +90,7 @@ const bind = (params) => {
     }
   });
 
-  Promise.all([getAlbum(params.id), getAlbumTracks(params.id)])
+  Promise.all([albumService.getAlbum(params.id), albumService.getAlbumTracks(params.id)])
     .then((results) => {
       album = results[0];
       tracks = results[1];

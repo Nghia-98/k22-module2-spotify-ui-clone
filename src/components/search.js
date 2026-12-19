@@ -1,6 +1,6 @@
 import { escapeHtml } from "../utils/dom";
 import { debounce } from "../utils/debounce";
-import { getTrendingSearches, searchAll } from "../services/search.service";
+import * as searchService from "../services/search.service";
 import iconSearch from "../assets/icons/search.svg?raw";
 
 // Các nhóm kết quả: key là tên trong response API, path là đường dẫn trang chi tiết
@@ -96,7 +96,7 @@ export const mountSearch = (root) => {
     if (trending === null) {
       openPanel(renderMessage("Loading..."));
       try {
-        trending = await getTrendingSearches();
+        trending = await searchService.getTrendingSearches();
       } catch (error) {
         openPanel(renderMessage(escapeHtml(error.message)));
         return;
@@ -110,7 +110,7 @@ export const mountSearch = (root) => {
   // Tìm kiếm theo từ khoá và hiện kết quả
   const runSearch = async (keyword) => {
     try {
-      const results = await searchAll(keyword);
+      const results = await searchService.searchAll(keyword);
       // Nếu người dùng đã gõ từ khoá khác thì bỏ kết quả cũ này đi
       if (keyword !== input.value.trim()) return;
       openPanel(renderResults(results, keyword));

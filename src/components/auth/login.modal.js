@@ -1,6 +1,6 @@
 import { openModal } from "../modal";
 import { showToast } from "../toast";
-import { login } from "../../services/auth.service";
+import * as authService from "../../services/auth.service";
 import { validateEmail, validateRequired } from "../../utils/validators";
 import { renderField, validateFields, bindFormEvents } from "./form-fields";
 
@@ -58,7 +58,7 @@ export const openLoginModal = (onSuccess) => {
     // 2. Gọi API
     setLoading(true);
     try {
-      const user = await login(data);
+      const user = await authService.login(data);
       modal.close();
       showToast("Log in successful. Welcome back!");
       onSuccess(user);

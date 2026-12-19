@@ -1,9 +1,15 @@
 import { request } from "./http";
 import { saveSession } from "./session";
 
+const ENDPOINTS = {
+  me: "/users/me",
+  register: "/auth/register",
+  login: "/auth/login",
+};
+
 // Lấy thông tin người dùng đang đăng nhập (cần access_token)
 export const fetchCurrentUser = async () => {
-  const data = await request("/users/me", { auth: true });
+  const data = await request(ENDPOINTS.me, { auth: true });
   return data.user;
 };
 
@@ -14,7 +20,7 @@ export const register = async ({ username, email, password, display_name, bio, c
   if (bio) body.bio = bio;
   if (country) body.country = country;
 
-  const data = await request("/auth/register", {
+  const data = await request(ENDPOINTS.register, {
     method: "POST",
     body: body,
   });
@@ -24,7 +30,7 @@ export const register = async ({ username, email, password, display_name, bio, c
 };
 
 export const login = async ({ email, password }) => {
-  const data = await request("/auth/login", {
+  const data = await request(ENDPOINTS.login, {
     method: "POST",
     body: { email, password },
   });

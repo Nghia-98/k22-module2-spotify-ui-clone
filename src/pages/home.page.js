@@ -1,13 +1,7 @@
 import { renderCardGrid } from "../components/card";
 import { showToast } from "../components/toast";
 import { escapeHtml } from "../utils/dom";
-import {
-  PAGE_SIZE,
-  getTrendingTracks,
-  getTrendingArtists,
-  getPopularAlbums,
-  getPlaylists,
-} from "../services/catalog.service";
+import * as catalogService from "../services/catalog.service";
 
 // Mỗi mục trên trang chủ gồm: tiêu đề, hàm gọi API, và cách đổi 1 item thành thẻ.
 // load(offset): lấy danh sách. paginated: true thì có nút "Show more" để tải thêm.
@@ -16,7 +10,7 @@ const SECTIONS = [
   {
     id: "hits",
     title: "Today's biggest hits",
-    load: getTrendingTracks,
+    load: catalogService.getTrendingTracks,
     toCard: (track) => ({
       href: `/track/${track.id}`,
       image: track.image_url,
@@ -27,7 +21,7 @@ const SECTIONS = [
   {
     id: "artists",
     title: "Trending artists",
-    load: getTrendingArtists,
+    load: catalogService.getTrendingArtists,
     toCard: (artist) => ({
       href: `/artist/${artist.id}`,
       image: artist.image_url,
@@ -39,7 +33,7 @@ const SECTIONS = [
   {
     id: "albums",
     title: "Popular albums",
-    load: getPopularAlbums,
+    load: catalogService.getPopularAlbums,
     toCard: (album) => ({
       href: `/album/${album.id}`,
       image: album.cover_image_url,
@@ -50,7 +44,7 @@ const SECTIONS = [
   {
     id: "playlists",
     title: "All playlists",
-    load: getPlaylists,
+    load: catalogService.getPlaylists,
     paginated: true,
     toCard: (playlist) => ({
       href: `/playlist/${playlist.id}`,
@@ -110,7 +104,7 @@ const bindSection = (section) => {
     const pageItems = await section.load(items.length);
     items = items.concat(pageItems);
     // Trang đầy (đủ PAGE_SIZE item) thì có thể còn trang sau
-    hasMore = section.paginated && pageItems.length === PAGE_SIZE;
+    hasMore = section.paginated && pageItems.length === catalogService.PAGE_SIZE;
   };
 
   toggleBtn.addEventListener("click", () => {

@@ -2,6 +2,10 @@ import { getAccessToken, getRefreshToken, saveSession } from "./session";
 
 export const BASE_URL = "https://spotify.f8team.dev/api";
 
+const ENDPOINTS = {
+  refreshToken: "/auth/refresh-token",
+};
+
 // Gửi 1 request, trả về response gốc (chưa đọc body).
 const send = (path, options) => {
   const headers = {};
@@ -30,7 +34,7 @@ const refreshAccessToken = async () => {
   const refreshToken = getRefreshToken();
   if (!refreshToken) return false;
 
-  const res = await fetch(BASE_URL + "/auth/refresh-token", {
+  const res = await fetch(BASE_URL + ENDPOINTS.refreshToken, {
     method: "POST",
     headers: { Authorization: `Bearer ${refreshToken}` },
   });

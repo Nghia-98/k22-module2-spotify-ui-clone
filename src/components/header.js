@@ -3,8 +3,8 @@ import { openRegisterModal } from "./auth/register.modal";
 import { openLoginModal } from "./auth/login.modal";
 import { navigate } from "../router";
 import { mountSearch } from "./search";
-import { fetchCurrentUser } from "../services/auth.service";
-import { getAccessToken, clearSession } from "../services/session";
+import * as authService from "../services/auth.service";
+import * as session from "../services/session";
 import iconHome from "../assets/icons/home.svg?raw";
 import logoUrl from "../assets/logo.png"; // import ảnh: Vite trả về đường dẫn tới file
 
@@ -41,7 +41,7 @@ export const mountHeader = (root) => {
   let menuOpen = false; // menu người dùng đang mở hay đóng
   // Có token trong máy thì phải hỏi API xem token còn dùng được không.
   // Trong lúc chờ không hiện nút Sign up / Log in để tránh nhấp nháy.
-  let isLoading = getAccessToken() !== null;
+  let isLoading = session.getAccessToken() !== null;
 
   // Khung header chỉ vẽ MỘT LẦN. Khi đăng nhập/đăng xuất chỉ vẽ lại phần nút bên phải,
   // để ô tìm kiếm không bị mất chữ đang gõ.
@@ -77,7 +77,7 @@ export const mountHeader = (root) => {
   };
 
   const handleLogout = () => {
-    clearSession();
+    session.clearSession();
     currentUser = null;
     menuOpen = false;
     render();
@@ -115,13 +115,13 @@ export const mountHeader = (root) => {
 
   // Mở lại trang: khôi phục phiên đăng nhập từ token đã lưu
   if (isLoading) {
-    fetchCurrentUser()
+    authService.fetchCurrentUser()
       .then((user) => {
         currentUser = user;
       })
       .catch((error) => {
         // 401 = token hết hạn hẳn (refresh cũng thất bại) thì xoá token
-        if (error.status === 401) clearSession();
+        if (error.status === 401) session.clearSession();
       })
       .then(() => {
         isLoading = false;
