@@ -54,8 +54,9 @@ const renderPlaylist = (playlist, tracks) => {
       title: playlist.name,
       description: playlist.description,
       meta: `<strong>${escapeHtml(owner)}</strong> • ${songs}, ${formatTotalTime(playlist.total_duration)}`,
+      centered: true,
     })}
-    ${renderDetailActions(renderButtons(playlist))}
+    ${renderDetailActions(renderButtons(playlist), true)}
     ${trackListHtml}`;
 };
 

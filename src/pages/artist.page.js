@@ -74,8 +74,9 @@ const renderArtist = (artist, albums, tracks) => {
       description: artist.bio,
       meta: `${listeners} monthly listeners`,
       round: true,
+      centered: true,
     })}
-    ${renderDetailActions(renderButtons(artist))}
+    ${renderDetailActions(renderButtons(artist), true)}
     ${renderSection('Popular', tracksHtml)}
     ${renderSection('Albums', albumsHtml)}`;
 };

@@ -51,8 +51,9 @@ const renderAlbum = (album, tracks) => {
       title: album.title,
       description: album.description,
       meta: `${owner} • ${songs}, ${formatTotalTime(album.total_duration)} • ${plays} plays`,
+      centered: true,
     })}
-    ${renderDetailActions(renderButtons(album))}
+    ${renderDetailActions(renderButtons(album), true)}
     ${trackListHtml}`;
 };
 
